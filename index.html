@@ -1713,62 +1713,175 @@ html[data-eff=dark] .nqs .nq.cam .ctile-i{background:#40261C;color:#E9A98B}
 }
 
 /* Inventario dei test */
-.inv-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
-.inv-q{flex:1 1 260px;min-width:0;padding:10px 14px;border:1px solid var(--sand);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
-.inv-sort{display:flex;gap:6px;align-items:center}.inv-sort select{padding:8px 10px;border:1px solid var(--sand);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
-.inv-ages{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0}
-.inv-age{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 4px;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.inv-age b{font-size:18px}.inv-age span{font-size:12px;color:var(--mut)}
-.inv-age[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#FBF3E2}.inv-age[aria-pressed=true] span{color:#E6DAC0}
-.inv-age.zero{opacity:.5}
-.inv-drops,.inv-more{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+/* Inventario dei test · solo variabili del tema, così chiaro e scuro vengono da soli */
+.inv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.inv-head p{margin:4px 0 0}
+
+/* ricerca e ordinamento */
+.inv-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.inv-qw{flex:1 1 300px;min-width:0;position:relative;display:block}
+.inv-lente{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.inv-qw #inv-q{width:100%;min-height:0;box-sizing:border-box;padding:11px 14px 11px 42px;border:1px solid var(--sand);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.inv-qw #inv-q:focus{border-color:var(--green-soft);outline:2px solid var(--pri2);outline-offset:0}
+.inv-sortb{display:inline-flex;border:1px solid var(--sand);border-radius:12px;padding:3px;background:var(--card);gap:2px}
+.inv-sortb button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--mut);padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.inv-sortb button[aria-pressed=true]{background:var(--pri2);color:var(--gtx)}
+
+/* righello delle età: una barra unica divisa in fasce */
+.inv-ages{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);margin:0 0 12px}
+.inv-age{border:0;border-left:1px solid var(--line);background:none;padding:9px 4px 8px;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;position:relative}
+.inv-age:first-child{border-left:0}
+.inv-age b{font:500 19px/1.1 var(--f-d);color:var(--gtx)}
+.inv-age span{font-size:12px;color:var(--mut);white-space:nowrap}
+.inv-age:hover{background:var(--paper)}
+.inv-age::after{content:"";position:absolute;left:10%;right:10%;bottom:0;height:3px;border-radius:3px 3px 0 0;background:transparent}
+.inv-age[aria-pressed=true]{background:var(--pri2)}
+.inv-age[aria-pressed=true]::after{background:var(--green-soft)}
+.inv-age.zero b,.inv-age.zero span{opacity:.45}
+
+/* filtri */
+.inv-drops,.inv-more{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .inv-more{display:none}.inv-more.show{display:flex}
 .inv-drops{position:relative;z-index:32}.inv-more{position:relative;z-index:31}
+@media (min-width:641px){body.inv-ddopen .inv-drops,body.inv-ddopen .inv-more{z-index:80}}
 .inv-dd{position:relative}
-.inv-pill{border:1px solid var(--sand);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.inv-pill .n{background:var(--green);color:#FBF3E2;border-radius:99px;font-size:12px;padding:0 7px}
-.inv-car{width:10px;height:10px}
+.inv-pill{border:1px solid var(--sand);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.inv-pill:hover{border-color:var(--green-soft)}
+.inv-pill.on{background:var(--pri2);border-color:var(--green-soft);color:var(--gtx)}
+.inv-pill .n{background:var(--green);color:#FBF3E2;border-radius:99px;font-size:11px;line-height:18px;min-width:18px;text-align:center;padding:0 5px}
+.inv-pmore{border-style:dashed}
+.inv-car{width:10px;height:10px;opacity:.7}
 .inv-dd.open .inv-pill{border-color:var(--green)}
-.inv-panel{position:absolute;z-index:40;top:calc(100% + 6px);left:0;min-width:260px;max-width:min(86vw,360px);max-height:340px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35)}
-.inv-panel .ph{margin:0 0 6px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-.inv-opt{display:flex;gap:8px;align-items:center;padding:6px 4px;border-radius:8px;cursor:pointer}
-.inv-opt:hover{background:var(--pri2)}.inv-opt .c{color:var(--mut);font-size:12px}.inv-opt.zero{opacity:.5}
-.inv-ft{display:flex;justify-content:space-between;margin-top:8px}
-.inv-link{border:0;background:none;color:var(--gtx);font:inherit;text-decoration:underline;cursor:pointer;padding:4px}
-.inv-active{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-.inv-chip{background:var(--pri2);color:var(--gtx);border-radius:99px;padding:3px 6px 3px 12px;font-size:13px}.inv-chip small{color:var(--mut)}
-.inv-chip button{border:0;background:none;color:inherit;font-size:16px;cursor:pointer;padding:0 6px}
-.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.inv-card{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;font:inherit;color:var(--ink);cursor:pointer;display:block}
-.inv-card:hover{border-color:var(--green)}
-.inv-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.inv-top h3{margin:0;font-size:17px}
-.inv-av,.inv-tag{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:600;background:var(--paper);border:1px solid var(--line);color:var(--mut)}
-.inv-av.free{background:var(--pri2);color:var(--gtx)}.inv-av.paid{background:var(--terra-bg);color:var(--terra-dark)}
-.inv-nm{margin:4px 0;font-weight:600}.inv-ln{margin:2px 0 8px;font-size:13px;color:var(--mut)}
-.inv-mini{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut)}
-.inv-segs{display:inline-flex;gap:2px}.inv-segs i{width:14px;height:6px;border-radius:2px;background:var(--line);display:block}.inv-segs i.on{background:var(--green-soft)}
+.inv-dd-bg{display:none}
+.inv-panel{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:300px;max-width:calc(100vw - 32px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 10px 10px;box-shadow:0 22px 44px -18px rgba(0,0,0,.38)}
+.inv-panel .ph{margin:0 6px 6px;font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.inv-opts{max-height:300px;overflow:auto;overscroll-behavior:contain}
+.inv-opt{display:flex;gap:10px;align-items:center;padding:7px 6px;border-radius:9px;cursor:pointer;font-size:14px;line-height:1.3}
+.inv-opt:hover{background:var(--paper)}
+.inv-opt input{width:17px;height:17px;accent-color:var(--green);flex:none;margin:0}
+.inv-opt .c{color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.inv-opt.zero{opacity:.45}
+.inv-ft{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:8px 4px 0;border-top:1px solid var(--line)}
+.inv-link{border:0;background:none;color:var(--gtx);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+
+/* conteggio e filtri attivi */
+.inv-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px;min-height:30px}
+.inv-count{margin:0;font-size:13px;font-weight:600;color:var(--mut)}
+.inv-active{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.inv-chip{display:inline-flex;align-items:center;gap:4px;background:var(--pri2);color:var(--gtx);border-radius:99px;padding:3px 4px 3px 11px;font-size:13px}
+.inv-chip small{color:var(--mut)}
+.inv-chip button{border:0;background:none;color:inherit;font-size:17px;line-height:1;cursor:pointer;padding:0 6px;border-radius:99px}
+.inv-chip button:hover{background:var(--card)}
+
+/* schede */
+.inv-gr{font-size:17px;font-weight:500;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.inv-gr:first-child{margin-top:4px}
+.inv-gr span{font-size:12px;font-weight:600;line-height:1;color:var(--mut);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 8px}
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.inv-card{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 15px 12px;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;min-width:0;transition:border-color .2s,box-shadow .2s,transform .2s}
+.inv-card:hover{border-color:var(--green-soft);box-shadow:0 12px 26px -18px rgba(0,0,0,.35);transform:translateY(-1px)}
+.inv-card:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.inv-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.inv-sig{font:600 17px/1.2 var(--f-d);color:var(--gtx);letter-spacing:.01em}
+.inv-nm{font-weight:600;font-size:14px;line-height:1.35}
+.inv-ln{font-size:12.5px;color:var(--mut);line-height:1.35}
+.inv-mini{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--mut);margin-top:6px}
+.inv-mini .inv-segs{margin-top:4px}
+.inv-eta{line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.inv-foot{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:auto;padding-top:9px;border-top:1px dashed var(--line);font-size:12px;color:var(--mut)}
+.inv-foot:empty{display:none}
+.inv-mio{color:var(--terra-dark);font-weight:600}
+.inv-av,.inv-tag{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:600;background:var(--paper);border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.inv-av.free{background:var(--ok2);border-color:transparent;color:var(--ok)}
+.inv-av.paid{background:var(--terra-bg);border-color:transparent;color:var(--terra-dark)}
+.inv-av.lic{background:var(--warn2);border-color:transparent;color:var(--warn)}
+.inv-av.res{background:var(--pri2);border-color:transparent;color:var(--gtx)}
+.inv-segs{display:inline-flex;gap:2px;flex:none}.inv-segs i{width:12px;height:6px;border-radius:2px;background:var(--line);display:block}.inv-segs i.on{background:var(--green-soft)}
+
+/* scheda di dettaglio: pannello a destra, intestazione sempre visibile */
 .inv-sh{position:fixed;inset:0;z-index:65}
-.inv-ov{position:absolute;inset:0;background:rgba(40,38,28,.5)}
-.inv-sheet{position:absolute;top:0;right:0;bottom:0;width:min(680px,100%);overflow:auto;background:var(--paper);color:var(--ink);padding:20px 22px calc(30px + env(safe-area-inset-bottom,0px));box-shadow:-18px 0 40px -20px rgba(0,0,0,.4);outline:0}
-.inv-shd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-.inv-sheet h2{margin:4px 0}
-.inv-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
-.inv-facts>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:3px}
-.inv-facts small{color:var(--mut)}
-.inv-sec{margin:18px 0}.inv-sec h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
-.inv-sec dl{margin:0;display:grid;grid-template-columns:minmax(90px,150px) 1fr;gap:6px 12px}.inv-sec dt{color:var(--mut);font-size:13px}.inv-sec dd{margin:0}
-.inv-sec dt.hl,.inv-sec dd.hl{background:var(--terra-bg);border-radius:6px;padding:2px 6px}
-.inv-sec textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--sand);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:8px}
-.inv-alts{display:flex;gap:6px;flex-wrap:wrap}.inv-alt{border:1px solid var(--sand);background:var(--card);color:var(--ink);border-radius:99px;padding:3px 12px;font:inherit;cursor:pointer}
-.inv-mk{font-size:11px;font-weight:700;color:var(--terra-dark);background:var(--terra-bg);border-radius:4px;padding:0 4px}.inv-mk.w{background:var(--pri2);color:var(--gtx)}
-.inv-pz{margin:0 0 8px;padding-left:18px}
-@media (max-width:640px){.inv-ages{grid-template-columns:repeat(3,1fr)}.inv-sec dl{grid-template-columns:1fr;gap:2px}.inv-sec dt{margin-top:8px}.inv-sheet{width:100%}}
+.inv-ov{position:absolute;inset:0;background:rgba(30,28,20,.45);animation:invFade .2s both}
+.inv-sheet{position:absolute;top:0;right:0;bottom:0;width:min(700px,100%);overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);box-shadow:-24px 0 50px -24px rgba(0,0,0,.45);outline:0;animation:invIn .25s cubic-bezier(.2,.7,.2,1) both}
+@keyframes invIn{from{transform:translateX(30px);opacity:0}}
+@keyframes invFade{from{opacity:0}}
+.inv-shd{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 24px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+.inv-shd-t{display:flex;align-items:center;gap:10px;min-width:0}
+.inv-shb{padding:18px 24px calc(34px + env(safe-area-inset-bottom,0px))}
+.inv-amb{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--terra-dark)}
+.inv-sheet h2{margin:0;font-size:25px;line-height:1.2}
+.inv-aut{margin:6px 0 0;color:var(--mut);font-size:14px}
+.inv-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 6px}
+.inv-facts>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.inv-facts small{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.inv-facts b{font-size:14px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.inv-sec{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.inv-sec h4{margin:0 0 10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gtx)}
+.inv-sec dl{margin:0;display:grid;grid-template-columns:minmax(100px,150px) 1fr;gap:8px 16px}
+.inv-sec dt{color:var(--mut);font-size:13px;padding-top:1px}
+.inv-sec dd{margin:0;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.inv-sec dd.hl{background:var(--warn2);border-radius:8px;padding:6px 9px;margin:-6px 0 0}
+.inv-sec dt.hl{color:var(--warn);font-weight:600}
+.inv-sec details summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--gtx)}
+.inv-sec ul{margin:8px 0 0;padding-left:18px}
+.inv-mie{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:22px}
+.inv-mie textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--sand);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px;margin-bottom:8px;resize:vertical}
+.inv-alts{display:flex;gap:6px;flex-wrap:wrap}
+.inv-alt{border:1px solid var(--sand);background:var(--card);color:var(--gtx);border-radius:99px;padding:4px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.inv-alt:hover{border-color:var(--green-soft);background:var(--pri2)}
+.inv-mk{font-size:10.5px;font-weight:700;letter-spacing:.03em;color:var(--terra-dark);background:var(--terra-bg);border-radius:4px;padding:1px 4px;vertical-align:1px}
+.inv-mk.w{background:var(--warn2);color:var(--warn)}
+.inv-pz{margin:0 0 10px;padding:0;list-style:none}
+.inv-pz li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.inv-pz li:last-child{border-bottom:0}
+.inv-ver{margin-top:20px}
+
+/* Impostazioni */
+.inv-set-st{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 8px;font-size:14px}
+.inv-set-v{font:600 13px/1 var(--f-d);background:var(--pri2);color:var(--gtx);border-radius:8px;padding:6px 9px}
+.btn.inv-rm{border-color:transparent;background:none;color:var(--bad);text-decoration:underline;text-underline-offset:3px;margin-left:auto}
+
+/* telefono: tessera in Nuovo */
+.inv-nq{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:12px}
+.inv-nq .ctile-i{flex:none;background:var(--terra-bg);color:var(--terra-dark)}
+.inv-nq .inv-nqt{display:flex;flex-direction:column;gap:3px}
+
+/* scheda del paziente */
+.inv-soms{display:flex;flex-direction:column;gap:10px}
+.inv-som{margin:0;padding:14px 16px}
+.inv-som-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.inv-som-n{flex:1 1 200px;color:var(--mut);font-size:14px}
+.inv-som-d{font-size:13px;font-weight:600;color:var(--ink)}
+.inv-siglink{border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--sand);text-underline-offset:4px}
+.inv-siglink:hover{text-decoration-color:currentColor}
+.inv-som-b{display:grid;grid-template-columns:90px 1fr;gap:6px 14px;margin:10px 0 0;font-size:14px}
+.inv-som-b dt{color:var(--mut);font-size:13px}.inv-som-b dd{margin:0}
+.inv-som-a{margin-top:6px}
+
+@media (max-width:900px){.inv-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .inv-sortb{width:100%}.inv-sortb button{flex:1}
+  .inv-age{padding:8px 1px 7px}.inv-age b{font-size:16px}.inv-age span{font-size:10px;white-space:normal;text-align:center;line-height:1.15}
+  .inv-grid{grid-template-columns:1fr}
+  .inv-shd{padding-left:16px;padding-right:16px}.inv-shb{padding-left:16px;padding-right:16px}
+  .inv-sheet h2{font-size:22px}
+  .inv-sec dl{grid-template-columns:1fr;gap:2px}.inv-sec dt{margin-top:8px}.inv-sec dd.hl{margin:2px 0 0}
+  .inv-som-b{grid-template-columns:1fr;gap:2px}
+  .btn.inv-rm{margin-left:0}
+}
+/* telefono: il filtro aperto è un foglio dal basso, fuori dalla pagina (nessun antenato lo può ritagliare) */
+.inv-ddp{position:fixed;inset:0;z-index:66}
+.inv-ddp .inv-dd-bg{display:block;position:absolute;inset:0;background:rgba(30,28,20,.4);animation:invFade .2s both}
+.inv-ddp .inv-panel{position:absolute;left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;border-radius:20px 20px 0 0;padding:14px 12px calc(12px + env(safe-area-inset-bottom,0px));animation:invUp .25s cubic-bezier(.2,.7,.2,1) both}
+.inv-ddp .inv-opts{max-height:60vh}
+.inv-ddp .inv-opt{padding:10px 8px;font-size:15px}
+@keyframes invUp{from{transform:translateY(40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.inv-sheet,.inv-ov,.inv-panel,.inv-dd-bg{animation:none}.inv-card{transition:none}}
 
 </style></head><body>
 <div id="root"></div><div id="modal"></div><div id="print"></div><div id="toast" role="status" aria-live="polite"></div>
 <noscript>Questa applicazione richiede JavaScript.</noscript>
 <script>
-const APP_VER='2026-11-28 · 7f610ad';
+const APP_VER='2026-11-28 · 4131149';
 'use strict';
 /* =====================================================================
    ARCHIVIO CLINICO  v0.3  -  file unico, offline, dati cifrati nel browser
@@ -8284,10 +8397,10 @@ async function invSalva(o){
 function invAssicura(){
   if(INV.loaded||INV.loading||!S.key)return;
   INV.loading=true;
-  invCarica().catch(()=>{INV.loaded=true}).then(()=>{INV.loading=false;if(S.screen==='app'&&(S.view==='inv'||S.view==='cinv'||S.view==='set'||S.view==='cset'||S.tab==='tsom'))render()})}
+  invCarica().catch(()=>{INV.loaded=true}).then(()=>{INV.loading=false;if(S.screen==='app'&&(['inv','cinv','set','cset'].includes(S.view)||S.view==='pat'&&S.tab==='tsom'))render()})}
 /* alla chiusura dell'archivio l'inventario sparisce dalla memoria */
 const _lockInv=lock;
-lock=function(){INV.data=null;INV.txt=null;INV.loaded=false;INV.loading=false;INV.open=null;INV.dd=null;INV.q='';INV_ALL.forEach(([k])=>INV.sel[k].clear());invChiudiScheda();return _lockInv.apply(this,arguments)};
+lock=function(){INV.data=null;INV.txt=null;INV.loaded=false;INV.loading=false;INV.open=null;INV.dd=null;INV.q='';INV_ALL.forEach(([k])=>INV.sel[k].clear());invChiudiScheda(true);try{const e=document.getElementById('inv-ddp');if(e)e.remove();document.body.classList.remove('inv-ddopen')}catch(e){}return _lockInv.apply(this,arguments)};
 
 /* ---------- controllo del file ---------- */
 function invValida(o){
@@ -8327,22 +8440,26 @@ A.invImporta=()=>{pickFile('.json,application/json',async f=>{
 A.invRimuovi=async()=>{
   if(!await ask('<p>Tolgo l’inventario da questo dispositivo?</p><p class="small mut">Le note personali e i test collegati ai pazienti restano. Potrai importare di nuovo il file.</p>',{ok:'Rimuovi'}))return;
   try{await invTx('readwrite',s=>s.delete('dati'))}catch(e){}
-  INV.data=null;INV.txt=null;INV.loaded=true;INV.err='';invChiudiScheda();log('Inventario dei test rimosso','');render()};
+  INV.data=null;INV.txt=null;INV.loaded=true;INV.err='';invChiudiScheda(true);log('Inventario dei test rimosso','');render()};
 function invSetCardHTML(){
   invAssicura();
   const d=INV.data,comp=isComp();
-  return '<div class="card"><h3>Inventario dei test</h3>'+
-    (d?'<p class="small mut">Importato: versione <b>'+esc(d.versione)+'</b> · <b>'+d.strumenti.length+'</b> strumenti.'+(INV.at?' Caricato il '+esc(fd(INV.at.slice(0,10)))+'.':'')+'</p>':
-       '<p class="small mut">'+(INV.loaded?(INV.err?esc(INV.err):'Nessun inventario importato.'):'Controllo…')+'</p>')+
-    '<p class="small mut">Scegli il file <b>inventario-test-….json</b> (da File, AirDrop o Download). Resta cifrato su questo dispositivo e non passa dai pacchetti né dai repository. Una nuova importazione sostituisce la precedente.</p>'+
-    '<div class="row"><button class="btn pri" data-act="invImporta">'+(d?'Importa una nuova versione':'Importa inventario')+'</button>'+(d?'<button class="btn" data-act="'+(comp?'cgo':'go')+'" data-v="'+(comp?'cinv':'inv')+'">Apri l’inventario</button><button class="btn danger" data-act="invRimuovi">Rimuovi</button>':'')+'</div></div>'}
+  const stato=d?'<div class="inv-set-st"><span class="inv-set-v">'+esc(d.versione)+'</span><span><b>'+d.strumenti.length+'</b> strumenti'+(INV.at?' · caricato il '+esc(fd(INV.at.slice(0,10))):'')+'</span></div>':
+    '<p class="small mut">'+(INV.loaded?(INV.err?esc(INV.err):'Nessun inventario importato.'):'Controllo…')+'</p>';
+  return '<div class="card inv-set"><h3>Inventario dei test</h3>'+stato+
+    '<p class="small mut">Scegli il file <b>inventario-test-….json</b> (da File, AirDrop o Download). Resta cifrato su questo dispositivo e non passa dai pacchetti né dai repository. Una nuova importazione sostituisce la precedente; note e test collegati ai pazienti restano.</p>'+
+    '<div class="row">'+(d?'<button class="btn pri" data-act="'+(comp?'cgo':'go')+'" data-v="'+(comp?'cinv':'inv')+'">Apri l’inventario</button><button class="btn" data-act="invImporta">Importa una nuova versione</button><button class="btn sm inv-rm" data-act="invRimuovi">Rimuovi dal dispositivo</button>':
+      '<button class="btn pri" data-act="invImporta">Importa inventario</button>')+'</div></div>'}
 const _vSetInv=vSet;
 vSet=function(){return _vSetInv.apply(this,arguments)+invSetCardHTML()};
 const _vCSetInv=vCSet;
 vCSet=function(){return _vCSetInv.apply(this,arguments).replace('<div class="card"><h3>Blocco automatico</h3>',invSetCardHTML()+'<div class="card"><h3>Blocco automatico</h3>')};
-/* sul telefono: una voce anche in Nuovo, così l'inventario è a un tocco */
+/* sul telefono: una tessera in Nuovo, accanto alla Libreria */
+const INV_IC='M8 4h8v3H8zM6 5.5H5v15h14v-15h-1M8.5 11.5l1.5 1.5 3-3M8.5 16.5h7';
 const _vCNewInv=vCNew;
-vCNew=function(){return _vCNewInv.apply(this,arguments)+'<div class="card"><h3>Inventario dei test</h3><p class="small mut">Schede degli strumenti, solo da consultare.</p><button class="btn" data-act="cgo" data-v="cinv">Apri l’inventario</button></div>'};
+vCNew=function(){const h=_vCNewInv.apply(this,arguments),k='<small>DSM, ICD: cerca nei PDF</small></button>';
+  const t='<button class="nq inv-nq" data-act="cgo" data-v="cinv"><span class="ctile-i">'+svgI(INV_IC)+'</span><span class="inv-nqt"><b>Inventario dei test</b><small>Schede degli strumenti, da consultare</small></span></button>';
+  return h.includes(k)?h.replace(k,k+t):h+'<div class="nqs">'+t+'</div>'};
 const _compViewInv=compView;
 compView=function(v){return v==='cinv'?vInv():_compViewInv.apply(this,arguments)};
 const _vMainInv=vMain;
@@ -8361,44 +8478,68 @@ function invOpts(k){
   [...seen].sort((a,b)=>a.localeCompare(b,'it')).forEach(x=>{if(!o.includes(x))o.push(x)});
   if(k==='disturbi'||k==='costruzione'){const tail=o.filter(x=>/^(Transdiagnostico|Non indicata)/.test(x));return o.filter(x=>!tail.includes(x)).concat(tail)}
   return o}
-function invMatch(t,skip){
-  const q=invFold(INV.q.trim());
-  if(q&&!(INV.txt&&INV.txt.get(t.id)||'').includes(q))return false;
+/* ricerca: tutte le parole scritte devono comparire (in qualunque ordine), senza badare ad accenti e maiuscole */
+const invParole=()=>invFold(INV.q).split(/\s+/).filter(Boolean);
+function invMatch(t,skip,W){
+  W=W||invParole();
+  if(W.length){const tx=INV.txt&&INV.txt.get(t.id)||'';if(!W.every(w=>tx.includes(w)))return false}
   for(const [k] of INV_ALL){if(k===skip)continue;const s=INV.sel[k];if(s.size&&!invVal(t,k).some(v=>s.has(v)))return false}
   return true}
+const invAmb0=t=>{const a=invArr(t.ambiti),i=a.map(x=>INV_ORDER.ambiti.indexOf(x)).filter(x=>x>=0);return i.length?INV_ORDER.ambiti[Math.min(...i)]:(a[0]||'Altro')};
+const invDurN=t=>+t.durata_max||+t.durata_min||999;
 function invLista(){
-  const r=invStrumenti().filter(t=>invMatch(t));
-  const a0=t=>String(invArr(t.ambiti)[0]||'');
-  r.sort((a,b)=>INV.sort==='mod'?a0(a).localeCompare(a0(b),'it')||a.sigla.localeCompare(b.sigla,'it'):
-    INV.sort==='dur'?((+a.durata_max||999)-(+b.durata_max||999))||a.sigla.localeCompare(b.sigla,'it'):
-    a.sigla.localeCompare(b.sigla,'it'));
+  const W=invParole(),r=invStrumenti().filter(t=>invMatch(t,null,W)),cs=(a,b)=>a.sigla.localeCompare(b.sigla,'it');
+  const ia=t=>{const i=INV_ORDER.ambiti.indexOf(invAmb0(t));return i<0?999:i};
+  r.sort(INV.sort==='mod'?(a,b)=>ia(a)-ia(b)||invAmb0(a).localeCompare(invAmb0(b),'it')||cs(a,b):INV.sort==='dur'?(a,b)=>invDurN(a)-invDurN(b)||cs(a,b):cs);
   return r}
-function invDur(t){return t.durata_min?(t.durata_min===t.durata_max||!t.durata_max?'circa '+t.durata_min+' min':t.durata_min+'-'+t.durata_max+' min'):''}
+const invFiltri=()=>INV_ALL.reduce((a,[k])=>a+INV.sel[k].size,0)+(INV.q.trim()?1:0);
+function invDur(t){const a=+t.durata_min||0,b=+t.durata_max||0;if(!a&&!b)return '';if(!a||!b||a===b)return 'circa '+(a||b)+' min';return a+'-'+b+' min'}
 const invSegs=f=>'<span class="inv-segs" aria-hidden="true">'+INV_AGES.map(([a])=>'<i'+(invArr(f).includes(a)?' class="on"':'')+'></i>').join('')+'</span>';
 
 /* ---------- disegno ---------- */
 const INV_CARET='<svg class="inv-car" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
-function invAgesHTML(){return INV_AGES.map(([k,l])=>{const c=invStrumenti().filter(t=>invMatch(t,'fasce')&&invArr(t.fasce).includes(k)).length;
-  return '<button type="button" class="inv-age'+(c?'':' zero')+'" data-act="invAge" data-k="'+esc(k)+'" aria-pressed="'+INV.sel.fasce.has(k)+'"><b>'+c+'</b><span>'+l+'</span></button>'}).join('')}
+const INV_LENTE='<svg class="inv-lente" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
+function invAgesHTML(){
+  const W=invParole();
+  return INV_AGES.map(([k,l])=>{const c=invStrumenti().filter(t=>invMatch(t,'fasce',W)&&invArr(t.fasce).includes(k)).length;
+    return '<button type="button" class="inv-age'+(c?'':' zero')+'" data-act="invAge" data-k="'+esc(k)+'" aria-pressed="'+INV.sel.fasce.has(k)+'"><b>'+c+'</b><span>'+l+'</span></button>'}).join('')}
+const invStretto=()=>{try{return !!(window.matchMedia&&matchMedia('(max-width:640px)').matches)}catch(e){return false}};
+function invPanelHTML(k,lab){
+  const W=invParole();
+  return '<div class="inv-panel" role="group" aria-label="'+lab+'"><p class="ph">'+lab+'</p><div class="inv-opts">'+invOpts(k).map(o=>{
+      const c=invStrumenti().filter(t=>invMatch(t,k,W)&&invVal(t,k).includes(o)).length;
+      return '<label class="inv-opt'+(c?'':' zero')+'"><input type="checkbox" data-ik="'+k+'" value="'+esc(o)+'"'+(INV.sel[k].has(o)?' checked':'')+'><span class="grow">'+esc(o)+'</span><span class="c">'+c+'</span></label>'}).join('')+'</div>'+
+      '<div class="inv-ft"><button type="button" class="inv-link" data-act="invClr" data-k="'+k+'">Deseleziona</button><button type="button" class="btn sm pri" data-act="invDdChiudi">Fatto</button></div></div>'}
 function invDdHTML([k,lab]){
   const n=INV.sel[k].size,open=INV.dd===k;
-  return '<div class="inv-dd'+(open?' open':'')+'"><button type="button" class="inv-pill" data-act="invDd" data-k="'+k+'" aria-expanded="'+open+'">'+lab+(n?'<span class="n">'+n+'</span>':'')+INV_CARET+'</button>'+
-    (open?'<div class="inv-panel" role="group" aria-label="'+lab+'"><p class="ph">'+lab+'</p>'+invOpts(k).map(o=>{
-      const c=invStrumenti().filter(t=>invMatch(t,k)&&invVal(t,k).includes(o)).length;
-      return '<label class="inv-opt'+(c?'':' zero')+'"><input type="checkbox" data-ik="'+k+'" value="'+esc(o)+'"'+(INV.sel[k].has(o)?' checked':'')+'><span class="grow">'+esc(o)+'</span><span class="c">'+c+'</span></label>'}).join('')+
-      '<div class="inv-ft"><button type="button" class="inv-link" data-act="invClr" data-k="'+k+'">Deseleziona</button><button type="button" class="inv-link" data-act="invDd" data-k="'+k+'">Chiudi</button></div></div>':'')+'</div>'}
+  return '<div class="inv-dd'+(open?' open':'')+'"><button type="button" class="inv-pill'+(n?' on':'')+'" data-act="invDd" data-k="'+k+'" aria-expanded="'+open+'">'+lab+(n?'<span class="n">'+n+'</span>':'')+INV_CARET+'</button>'+
+    (open&&!invStretto()?invPanelHTML(k,lab):'')+'</div>'}
 function invDropsHTML(){
   const moreN=INV_MORE.reduce((a,[k])=>a+INV.sel[k].size,0);
-  return INV_MAIN.map(invDdHTML).join('')+'<button type="button" class="inv-pill" data-act="invMore" aria-expanded="'+INV.more+'">Altri filtri'+(moreN?'<span class="n">'+moreN+'</span>':'')+INV_CARET+'</button>'}
-function invChipsHTML(){return INV_ALL.flatMap(([k,lab])=>[...INV.sel[k]].map(v=>'<span class="inv-chip"><small>'+lab+':</small> '+esc(v)+'<button type="button" data-act="invRm" data-k="'+k+'" data-v="'+esc(v)+'" aria-label="Togli '+esc(v)+'">×</button></span>')).join('')}
+  return INV_MAIN.map(invDdHTML).join('')+'<button type="button" class="inv-pill inv-pmore'+(moreN?' on':'')+'" data-act="invMore" aria-expanded="'+INV.more+'">Altri filtri'+(moreN?'<span class="n">'+moreN+'</span>':'')+INV_CARET+'</button>'}
+function invChipsHTML(){
+  const c=INV_ALL.flatMap(([k,lab])=>[...INV.sel[k]].map(v=>'<span class="inv-chip"><small>'+lab+'</small> '+esc(v)+'<button type="button" data-act="invRm" data-k="'+k+'" data-v="'+esc(v)+'" aria-label="Togli '+esc(v)+'">×</button></span>'));
+  return c.join('')+(invFiltri()?'<button type="button" class="inv-link" data-act="invReset">Azzera tutto</button>':'')}
+const invNoteDi=id=>!isComp()&&S.db&&S.db.invNote&&S.db.invNote[id];
+const invUsi=id=>!isComp()&&S.db&&S.db.testSomm?S.db.testSomm.filter(x=>x.tid===id&&pat(x.pid)&&!pat(x.pid).deletedAt).length:0;
+function invCardHTML(t){
+  const dur=invDur(t),u=invUsi(t.id);
+  return '<button type="button" class="inv-card" data-act="invApri" data-id="'+esc(t.id)+'"><span class="inv-top"><span class="inv-sig">'+esc(t.sigla)+'</span><span class="inv-av '+(INV_AVC[t.disp]||'')+'">'+esc(t.disp||'—')+'</span></span>'+
+    '<span class="inv-nm">'+esc(t.nome)+'</span><span class="inv-ln">'+esc(invArr(t.ambiti).join(' · '))+'</span>'+
+    '<span class="inv-mini">'+invSegs(t.fasce)+'<span class="inv-eta">'+esc(t.eta_txt||invArr(t.fasce).join(', '))+'</span></span>'+
+    '<span class="inv-foot">'+(t.metodo?'<span>'+esc(t.metodo)+'</span>':'')+(dur?'<span>'+esc(dur)+'</span>':'')+
+      (invNoteDi(t.id)?'<span class="inv-mio">nota</span>':'')+(u?'<span class="inv-mio">'+u+(u===1?' paziente':' pazienti')+'</span>':'')+'</span></button>'}
 function invCardsHTML(){
   const all=invStrumenti(),r=invLista();
   if(!all.length)return '<div class="card cempty"><p><b>L’inventario è vuoto.</b></p></div>';
-  if(!r.length)return '<div class="card cempty"><p><b>Nessuno strumento con questi filtri.</b></p><p class="small mut">Prova a togliere un filtro.</p></div>';
-  return '<div class="inv-grid">'+r.map(t=>'<button type="button" class="inv-card" data-act="invApri" data-id="'+esc(t.id)+'"><div class="inv-top"><h3>'+esc(t.sigla)+'</h3><span class="inv-av '+(INV_AVC[t.disp]||'')+'">'+esc(t.disp||'')+'</span></div>'+
-    '<p class="inv-nm">'+esc(t.nome)+'</p><p class="inv-ln">'+esc(invArr(t.ambiti).join(' · '))+'</p>'+
-    '<div class="inv-mini">'+invSegs(t.fasce)+'<span>'+esc(t.eta_txt||invArr(t.fasce).join(', '))+'</span></div></button>').join('')+'</div>'}
-function invCountHTML(){const n=invLista().length,t=invStrumenti().length;return n+(n===1?' strumento':' strumenti')+' su '+t}
+  if(!r.length)return '<div class="card cempty"><p><b>Nessuno strumento con questi filtri.</b></p><p class="small mut">Prova a togliere un filtro o a cambiare le parole cercate.</p><button class="btn sm" data-act="invReset">Azzera tutto</button></div>';
+  if(INV.sort==='az')return '<div class="inv-grid">'+r.map(invCardHTML).join('')+'</div>';
+  /* per ambito o per durata: a gruppi, con il titolo del gruppo */
+  const key=INV.sort==='mod'?invAmb0:t=>invDurB(t)[0],G=[];
+  r.forEach(t=>{const k=key(t),g=G[G.length-1];if(g&&g[0]===k)g[1].push(t);else G.push([k,[t]])});
+  return G.map(([k,L])=>'<h3 class="inv-gr">'+esc(k)+' <span>'+L.length+'</span></h3><div class="inv-grid">'+L.map(invCardHTML).join('')+'</div>').join('')}
+function invCountHTML(){const n=invLista().length,t=invStrumenti().length;return invFiltri()?n+' di '+t+' strumenti':t+' strumenti'}
+function invSortHTML(){return [['az','A-Z'],['mod','Per ambito'],['dur','Per durata']].map(([k,l])=>'<button type="button" data-act="invSort" data-k="'+k+'" aria-pressed="'+(INV.sort===k)+'">'+l+'</button>').join('')}
 function invPaint(){
   const g=id=>document.getElementById(id);
   if(g('inv-ages'))g('inv-ages').innerHTML=invAgesHTML();
@@ -8406,35 +8547,44 @@ function invPaint(){
   if(g('inv-more')){g('inv-more').innerHTML=INV_MORE.map(invDdHTML).join('');g('inv-more').className='inv-more'+(INV.more?' show':'')}
   if(g('inv-active'))g('inv-active').innerHTML=invChipsHTML();
   if(g('inv-count'))g('inv-count').textContent=invCountHTML();
-  if(g('inv-list'))g('inv-list').innerHTML=invCardsHTML()}
+  if(g('inv-sortb'))g('inv-sortb').innerHTML=invSortHTML();
+  if(g('inv-list'))g('inv-list').innerHTML=invCardsHTML();
+  document.body.classList[INV.dd?'add':'remove']('inv-ddopen');invDdPortale()}
+function invDdPortale(){
+  let el=document.getElementById('inv-ddp');
+  const f=INV.dd&&invStretto()&&INV_ALL.find(([k])=>k===INV.dd);
+  if(!f){if(el)el.remove();return}
+  const y=el&&el.querySelector('.inv-opts')?el.querySelector('.inv-opts').scrollTop:0;
+  if(!el){el=document.createElement('div');el.id='inv-ddp';el.className='inv-ddp';document.body.appendChild(el)}
+  el.innerHTML='<div class="inv-dd-bg" data-act="invDdChiudi"></div>'+invPanelHTML(f[0],f[1]);
+  const q=el.querySelector('.inv-opts');if(q)q.scrollTop=y}
 function vInv(){
   invAssicura();
+  if(INV.dd){INV.dd=null;try{document.body.classList.remove('inv-ddopen');const e=document.getElementById('inv-ddp');if(e)e.remove()}catch(e){}}
   const comp=isComp();
-  let h='<div class="bar"><h1>Inventario dei test</h1>'+(comp?'<button class="btn" data-act="cgo" data-v="cnew">Indietro</button>':'')+'</div>';
+  let h='<div class="inv-head"><div><h1>Inventario dei test</h1>'+(INV.data?'<p class="small mut">Versione '+esc(INV.data.versione)+(comp?' · solo consultazione':'')+'</p>':'')+'</div>'+(comp?'<button class="btn sm" data-act="cgo" data-v="cnew">Indietro</button>':'')+'</div>';
   if(!INV.loaded)return h+'<p class="small mut">Caricamento…</p>';
-  if(!INV.data)return h+'<div class="card cempty"><p><b>'+(INV.err?esc(INV.err):'Nessun inventario importato.')+'</b></p><p class="small mut">Importa il file <b>inventario-test-….json</b> da Impostazioni: resta cifrato su questo dispositivo.</p><button class="btn pri" data-act="invImporta">Importa inventario</button></div>';
-  return h+'<p class="small mut">Versione '+esc(INV.data.versione)+' · '+INV.data.strumenti.length+' strumenti'+(comp?' · solo consultazione':'')+'.</p>'+
-    '<div class="inv-tools"><input type="search" id="inv-q" class="inv-q" placeholder="Cerca: sigla, nome, autori, ambito, disturbo, scoring, note…" value="'+esc(INV.q)+'" aria-label="Cerca negli strumenti" autocomplete="off" autocapitalize="off" spellcheck="false">'+
-    '<label class="inv-sort"><span class="small mut">Ordina</span><select id="inv-sort" aria-label="Ordinamento"><option value="az"'+(INV.sort==='az'?' selected':'')+'>A-Z</option><option value="mod"'+(INV.sort==='mod'?' selected':'')+'>Per ambito</option><option value="dur"'+(INV.sort==='dur'?' selected':'')+'>Per durata</option></select></label>'+
-    '<button type="button" class="btn sm" data-act="invReset">Azzera</button></div>'+
+  if(!INV.data)return h+'<div class="card cempty"><p><b>'+(INV.err?esc(INV.err):'Nessun inventario importato.')+'</b></p><p class="small mut">Importa il file <b>inventario-test-….json</b>: resta cifrato su questo dispositivo.</p><button class="btn pri" data-act="invImporta">Importa inventario</button></div>';
+  return h+'<div class="inv-tools"><label class="inv-qw">'+INV_LENTE+'<input type="search" id="inv-q" class="inv-q" placeholder="Cerca sigla, nome, autore, disturbo…" value="'+esc(INV.q)+'" aria-label="Cerca negli strumenti" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>'+
+    '<div class="inv-sortb" id="inv-sortb" role="group" aria-label="Ordina">'+invSortHTML()+'</div></div>'+
     '<div class="inv-ages" id="inv-ages" role="group" aria-label="Fasce d’età">'+invAgesHTML()+'</div>'+
     '<div class="inv-drops" id="inv-drops">'+invDropsHTML()+'</div>'+
     '<div class="inv-more'+(INV.more?' show':'')+'" id="inv-more">'+INV_MORE.map(invDdHTML).join('')+'</div>'+
-    '<div class="inv-active" id="inv-active">'+invChipsHTML()+'</div>'+
-    '<p class="small mut" id="inv-count" aria-live="polite">'+invCountHTML()+'</p>'+
+    '<div class="inv-bar"><p class="inv-count" id="inv-count" aria-live="polite">'+invCountHTML()+'</p><div class="inv-active" id="inv-active">'+invChipsHTML()+'</div></div>'+
     '<div id="inv-list">'+invCardsHTML()+'</div>'}
 /* interazioni */
 A.invDd=d=>{INV.dd=INV.dd===d.k?null:d.k;invPaint()};
+A.invDdChiudi=()=>{INV.dd=null;invPaint()};
 A.invMore=()=>{INV.more=!INV.more;INV.dd=null;invPaint()};
 A.invClr=d=>{INV.sel[d.k].clear();invPaint()};
 A.invRm=d=>{INV.sel[d.k].delete(d.v);invPaint()};
 A.invAge=d=>{const s=INV.sel.fasce;s.has(d.k)?s.delete(d.k):s.add(d.k);invPaint()};
+A.invSort=d=>{INV.sort=['az','mod','dur'].includes(d.k)?d.k:'az';invPaint()};
 A.invReset=()=>{INV_ALL.forEach(([k])=>INV.sel[k].clear());INV.q='';INV.dd=null;const i=document.getElementById('inv-q');if(i)i.value='';invPaint()};
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='inv-q'){INV.q=t.value;invPaint()}});
-document.addEventListener('change',e=>{const t=e.target;if(!t)return;
-  if(t.id==='inv-sort'){INV.sort=t.value;invPaint();return}
-  if(t.dataset&&t.dataset.ik){t.checked?INV.sel[t.dataset.ik].add(t.value):INV.sel[t.dataset.ik].delete(t.value);invPaint()}});
-document.addEventListener('click',e=>{if(INV.dd&&e.target&&e.target.closest&&!e.target.closest('.inv-dd')){INV.dd=null;invPaint()}});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.ik){t.checked?INV.sel[t.dataset.ik].add(t.value):INV.sel[t.dataset.ik].delete(t.value);
+  const p=t.closest&&t.closest('.inv-opts'),y=p?p.scrollTop:0;invPaint();const q=document.querySelector('.inv-dd.open .inv-opts');if(q&&!q.closest('#inv-ddp'))q.scrollTop=y}});
+document.addEventListener('click',e=>{if(INV.dd&&e.target&&e.target.closest&&!e.target.closest('.inv-dd')&&!e.target.closest('.inv-ddp .inv-panel')){INV.dd=null;invPaint()}});
 
 /* ---------- scheda dello strumento ---------- */
 const invFind=id=>invStrumenti().find(t=>t.id===id);
@@ -8443,84 +8593,104 @@ const invNote=()=>D().invNote||(D().invNote={});
 function invPazienti(tid){
   const m=new Map();
   invTestSomm().filter(x=>x.tid===tid).forEach(x=>{const p=pat(x.pid);if(p&&!p.deletedAt){(m.get(p.id)||m.set(p.id,{p,d:[]}).get(p.id)).d.push(x.data||'')}});
-  return [...m.values()]}
+  return [...m.values()].sort((a,b)=>nm(a.p).localeCompare(nm(b.p),'it'))}
 function invSchedaHTML(t){
   const comp=isComp();
   const alts=invArr(t.alternative).map(a=>{const m=invStrumenti().find(x=>x.sigla===a);return m?'<button type="button" class="inv-alt" data-act="invApri" data-id="'+esc(m.id)+'">'+esc(a)+'</button>':'<span class="inv-tag">'+esc(a)+'</span>'}).join('');
   const tg=(l,v)=>invArr(v).length?'<dt>'+l+'</dt><dd>'+invArr(v).map(esc).join(' · ')+'</dd>':'';
   const row=(l,v,hl)=>v?'<dt'+(hl?' class="hl"':'')+'>'+l+'</dt><dd'+(hl?' class="hl"':'')+'>'+invRich(v)+'</dd>':'';
-  const blk=(h,c)=>c?'<div class="inv-sec"><h4>'+h+'</h4><dl>'+c+'</dl></div>':'';
+  const blk=(h,c)=>c?'<section class="inv-sec"><h4>'+h+'</h4><dl>'+c+'</dl></section>':'';
   const dur=invDur(t);
-  let h='<div class="inv-shd"><span class="inv-tag">'+esc(invArr(t.ambiti).join(' · '))+'</span><button type="button" class="btn sm" data-act="invChiudi">Chiudi</button></div>'+
-   '<h2 id="inv-dh">'+esc(t.sigla)+'</h2><p class="inv-nm">'+esc(t.nome)+(t.autori?' · '+esc(t.autori):'')+(t.anno?' ('+esc(t.anno)+')':'')+'</p>'+
-   '<div class="inv-facts"><div><small>Età</small><b>'+esc(t.eta_txt||invArr(t.fasce).join(', ')||'—')+'</b>'+invSegs(t.fasce)+'</div><div><small>Durata</small><b>'+esc(dur||'Non indicata')+'</b></div><div><small>Chi risponde</small><b>'+esc(invArr(t.chi).join(', ')||'—')+'</b></div><div><small>Disponibilità</small><b>'+esc(t.disp||'—')+'</b></div></div>'+
+  let h='<div class="inv-shd"><div class="inv-shd-t"><span class="inv-sig">'+esc(t.sigla)+'</span><span class="inv-av '+(INV_AVC[t.disp]||'')+'">'+esc(t.disp||'—')+'</span></div><button type="button" class="btn sm" data-act="invChiudi">Chiudi</button></div>'+
+   '<div class="inv-shb"><p class="inv-amb">'+esc(invArr(t.ambiti).join(' · '))+'</p><h2 id="inv-dh">'+esc(t.nome)+'</h2><p class="inv-aut">'+esc(t.autori||'')+(t.anno?(t.autori?' · ':'')+esc(t.anno):'')+'</p>'+
+   '<div class="inv-facts"><div><small>Età</small><b>'+esc(t.eta_txt||invArr(t.fasce).join(', ')||'—')+'</b>'+invSegs(t.fasce)+'</div><div><small>Durata</small><b>'+esc(dur||'Non indicata')+'</b></div><div><small>Chi risponde</small><b>'+esc(invArr(t.chi).join(', ')||'—')+'</b></div><div><small>Metodo</small><b>'+esc(t.metodo||'—')+'</b></div></div>'+
    blk('Classificazione',tg('Ambito',t.ambiti)+tg('Disturbo specifico',invVal(t,'disturbi'))+tg('Età',t.fasce)+tg('Chi risponde',t.chi)+tg('Metodo',t.metodo)+tg('Finalità',t.finalita)+tg('Contesto',t.contesti)+tg('Costruzione',invVal(t,'costruzione'))+row('Durata',dur))+
    blk('Scheda tecnica',row('Formato',t.formato)+row('Struttura e sottoscale',t.struttura)+row('Target',t.target||t.eta_txt)+row('Finalità',t.finalita_txt)+row('Somministrazione',t.somministrazione)+row('Scoring',t.scoring)+row('Soglie',t.soglie,1)+row('Psicometria',t.psicometria))+
    blk('Uso clinico',row('Quando usarlo',t.quando)+row('Punti di forza',t.forza)+row('Limiti',t.limiti)+row('Casi di riferimento',t.casi)+row('Note',t.note))+
-   (alts?'<div class="inv-sec"><h4>Alternative e strumenti collegati</h4><div class="inv-alts">'+alts+'</div></div>':'')+
-   blk('Disponibilità',row('Stato',t.disp)+row('Dettagli',t.disp_txt)+row('Edizione italiana',t.ed_it))+
-   (invArr(t.fonti).length?'<div class="inv-sec"><details><summary>Fonti ('+invArr(t.fonti).length+')</summary><ul>'+invArr(t.fonti).map(f=>'<li class="small">'+esc(f)+'</li>').join('')+'</ul></details></div>':'');
+   (alts?'<section class="inv-sec"><h4>Alternative e strumenti collegati</h4><div class="inv-alts">'+alts+'</div></section>':'')+
+   blk('Disponibilità',row('Stato',t.disp)+row('Dettagli',t.disp_txt)+row('Editore',t.editore)+row('Prezzo',t.prezzo)+row('Edizione italiana',t.ed_it))+
+   (invArr(t.fonti).length?'<section class="inv-sec"><h4>Fonti</h4><details><summary>Mostra le fonti ('+invArr(t.fonti).length+')</summary><ul>'+invArr(t.fonti).map(f=>'<li class="small">'+invRich(f)+'</li>').join('')+'</ul></details></section>':'');
   if(!comp){
     const P=invPazienti(t.id);
-    h+='<div class="inv-sec"><h4>Pazienti a cui l’ho somministrato</h4>'+(P.length?'<ul class="inv-pz">'+P.map(x=>'<li><a href="#" data-act="tsomVai" data-pid="'+x.p.id+'">'+esc(nm(x.p))+'</a> <span class="small mut">'+x.d.sort().map(d=>d?fd(d):'senza data').join(' · ')+'</span></li>').join('')+'</ul>':'<p class="small mut">Nessuno finora.</p>')+
-      '<button type="button" class="btn sm" data-act="tsomAdd" data-tid="'+esc(t.id)+'">Registra una somministrazione</button></div>'+
-      '<div class="inv-sec"><h4>Le mie note</h4><textarea id="inv-note" rows="5" placeholder="Appunti personali su questo strumento (cifrati nell’archivio)">'+esc(invNote()[t.id]||'')+'</textarea>'+
-      '<div class="row"><button type="button" class="btn pri" data-act="invNotaSalva" data-id="'+esc(t.id)+'">Salva nota</button></div></div>'}
-  return h+'<p class="small mut" style="margin-top:16px">Verifica: '+esc(t.verifica||'—')+'</p>'}
-function invChiudiScheda(){INV.open=null;const o=document.getElementById('inv-sh');if(o)o.remove()}
-A.invChiudi=invChiudiScheda;
+    h+='<section class="inv-sec inv-mie"><h4>Pazienti a cui l’ho somministrato</h4>'+(P.length?'<ul class="inv-pz">'+P.map(x=>'<li><a href="#" data-act="tsomVai" data-pid="'+x.p.id+'">'+esc(nm(x.p))+'</a><span class="small mut">'+x.d.sort().map(d=>d?fd(d):'senza data').join(' · ')+'</span></li>').join('')+'</ul>':'<p class="small mut">Nessuno finora.</p>')+
+      '<button type="button" class="btn sm" data-act="tsomAdd" data-tid="'+esc(t.id)+'">+ Registra una somministrazione</button></section>'+
+      '<section class="inv-sec inv-mie"><h4>Le mie note</h4><textarea id="inv-note" rows="5" placeholder="Appunti personali su questo strumento: restano cifrati nell’archivio e non si perdono con un inventario nuovo">'+esc(invNote()[t.id]||'')+'</textarea>'+
+      '<div class="row"><button type="button" class="btn pri sm" data-act="invNotaSalva" data-id="'+esc(t.id)+'">Salva nota</button><span class="small mut">Si salva anche chiudendo la scheda.</span></div></section>'}
+  return h+'<p class="small mut inv-ver">Verifica: '+invRich(t.verifica||'—')+'</p></div>'}
+/* la nota scritta ma non salvata si salva chiudendo la scheda (non quando l'archivio si blocca) */
+async function invNotaDaScheda(id){
+  const a=document.getElementById('inv-note');if(!a||!id||isComp()||!S.db)return false;
+  const v=a.value.trim(),N=invNote();if((N[id]||'')===v)return false;
+  if(v)N[id]=v;else delete N[id];await save();return true}
+let INV_FOC=null;
+function invChiudiScheda(senzaSalvare){
+  const id=INV.open;INV.open=null;
+  const fine=()=>{const o=document.getElementById('inv-sh');if(o)o.remove();document.body.classList.remove('inv-shopen');
+    if(INV_FOC&&INV_FOC.isConnected){try{INV_FOC.focus()}catch(e){}}INV_FOC=null};
+  if(senzaSalvare===true){fine();return}
+  invNotaDaScheda(id).then(s=>{fine();if(s){toast('Nota salvata.');invPaint()}}).catch(()=>fine())}
+A.invChiudi=()=>invChiudiScheda();
 function invApriScheda(id){
   const t=invFind(id);if(!t)return false;
+  const prima=INV.open;
+  if(prima&&prima!==id)invNotaDaScheda(prima).catch(()=>{});
+  if(!INV.open){const a=document.activeElement;INV_FOC=a&&a!==document.body?a:null}
   INV.open=id;
   let el=document.getElementById('inv-sh');
   if(!el){el=document.createElement('div');el.id='inv-sh';el.className='inv-sh';document.body.appendChild(el)}
   el.innerHTML='<div class="inv-ov" data-act="invChiudi"></div><aside class="inv-sheet" role="dialog" aria-modal="true" aria-labelledby="inv-dh" tabindex="-1">'+invSchedaHTML(t)+'</aside>';
-  const s=el.querySelector('.inv-sheet');if(s){s.scrollTop=0;try{s.focus()}catch(e){}}
+  document.body.classList.add('inv-shopen');
+  const s=el.querySelector('.inv-sheet');if(s){s.scrollTop=0;try{s.focus({preventScroll:true})}catch(e){}}
   return true}
 A.invApri=async d=>{if(!INV.loaded)await invCarica();invApriScheda(d.id)};
 A.invNotaSalva=async d=>{
   const a=document.getElementById('inv-note');if(!a)return;
   const v=a.value.trim(),N=invNote();
   if(v)N[d.id]=v;else delete N[d.id];
-  await save();toast(v?'Nota salvata.':'Nota eliminata.')};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&INV.open&&!($('#modal')&&$('#modal').innerHTML))invChiudiScheda()});
+  await save();toast(v?'Nota salvata.':'Nota eliminata.');invPaint()};
+addEventListener('keydown',e=>{if(e.key!=='Escape'||($('#modal')&&$('#modal').innerHTML))return;
+  if(INV.dd){INV.dd=null;invPaint()}else if(INV.open)invChiudiScheda()});
 
 /* ---------- test somministrati (scheda del paziente) ---------- */
 const tsomOf=p=>invTestSomm().filter(x=>x.pid===p.id);
 function tTsom(p){
   invAssicura();
   const L=tsomOf(p).sort((a,b)=>(b.data||'').localeCompare(a.data||'')||String(a.sigla).localeCompare(String(b.sigla)));
+  const pronto=INV.loaded;
   let h='<div class="bar"><h3 style="margin:0">Test somministrati</h3><button class="btn pri" data-act="tsomAdd">+ Aggiungi test</button></div>'+
-    '<p class="small mut">Scegli lo strumento dall’inventario, la data e scrivi tu punteggi e note. Il collegamento tiene id e sigla: resta leggibile anche se lo strumento sparisce da un inventario nuovo.</p>';
-  if(!L.length)return h+'<div class="card cempty"><p><b>Nessun test registrato per questo paziente.</b></p></div>';
-  return h+L.map(x=>{const t=invFind(x.tid);
-    return '<div class="card inv-som"><div class="bar"><div><b>'+(t?'<a href="#" data-act="invApri" data-id="'+esc(x.tid)+'">'+esc(x.sigla)+'</a>':esc(x.sigla))+'</b> <span class="small mut">'+esc(x.nome||'')+(t?'':' · non più nell’inventario')+'</span></div><span class="small">'+(x.data?esc(fd(x.data)):'senza data')+'</span></div>'+
-      (x.punt?'<p><span class="small mut">Punteggi</span><br>'+esc(x.punt).replace(/\n/g,'<br>')+'</p>':'')+(x.note?'<p><span class="small mut">Note</span><br>'+esc(x.note).replace(/\n/g,'<br>')+'</p>':'')+
-      '<div class="row"><button class="btn sm" data-act="tsomEdit" data-id="'+x.id+'">Modifica</button><button class="btn sm danger" data-act="tsomDel" data-id="'+x.id+'">Elimina</button></div></div>'}).join('')}
+    '<p class="small mut">Scegli lo strumento dall’inventario, la data, e scrivi tu punteggi e note.</p>';
+  if(!L.length)return h+'<div class="card cempty"><p><b>Nessun test registrato per questo paziente.</b></p>'+(pronto&&!INV.data?'<p class="small mut">Per aggiungerne uno importa prima l’inventario da Impostazioni.</p>':'')+'</div>';
+  return h+'<div class="inv-soms">'+L.map(x=>{const t=invFind(x.tid),perso=pronto&&INV.data&&!t;
+    return '<div class="card inv-som"><div class="inv-som-h">'+(t?'<button type="button" class="inv-sig inv-siglink" data-act="invApri" data-id="'+esc(x.tid)+'" title="Apri la scheda dello strumento">'+esc(x.sigla)+'</button>':'<span class="inv-sig">'+esc(x.sigla)+'</span>')+
+      '<span class="inv-som-n">'+esc(x.nome||'')+(perso?' <span class="inv-tag">non più nell’inventario</span>':'')+'</span><span class="inv-som-d">'+(x.data?esc(fd(x.data)):'senza data')+'</span></div>'+
+      (x.punt||x.note?'<dl class="inv-som-b">'+(x.punt?'<dt>Punteggi</dt><dd>'+esc(x.punt).replace(/\n/g,'<br>')+'</dd>':'')+(x.note?'<dt>Note</dt><dd>'+esc(x.note).replace(/\n/g,'<br>')+'</dd>':'')+'</dl>':'')+
+      '<div class="row end inv-som-a"><button class="btn sm" data-act="tsomEdit" data-id="'+x.id+'">Modifica</button><button class="btn sm" data-act="tsomDel" data-id="'+x.id+'">Elimina</button></div></div>'}).join('')+'</div>'}
 async function tsomForm(o){
+  const edit=o.edit;
   if(!INV.loaded)await invCarica();
-  if(!INV.data){modal('<h3>Serve l’inventario</h3><p>Per collegare un test importa prima l’inventario da Impostazioni.</p><div class="row end"><button class="btn pri" data-act="close">Chiudi</button></div>');return}
-  const edit=o.edit,pz=D().patients.filter(p=>!p.deletedAt).sort((a,b)=>nm(a).localeCompare(nm(b),'it'));
+  if(!edit&&!INV.data){modal('<h3>Serve l’inventario</h3><p>Per collegare un test importa prima l’inventario da Impostazioni.</p><div class="row end"><button class="btn pri" data-act="close">Chiudi</button></div>');return}
+  const pz=D().patients.filter(p=>!p.deletedAt).sort((a,b)=>nm(a).localeCompare(nm(b),'it'));
   const F=[];
+  if(edit)F.push({k:'_s',l:'Strumento',t:'info'});
   if(!o.pid)F.push({k:'pid',l:'Paziente',t:'select',req:1,o:[['','Scegli…']].concat(pz.map(p=>[p.id,nm(p)]))});
   if(!o.tid)F.push({k:'tid',l:'Strumento',t:'select',req:1,o:[['','Scegli…']].concat(invStrumenti().slice().sort((a,b)=>a.sigla.localeCompare(b.sigla,'it')).map(t=>[t.id,t.sigla+' · '+t.nome]))});
   F.push({k:'data',l:'Data',t:'date',req:1},{k:'punt',l:'Punteggi',t:'textarea',r:3,h:'Scrivili tu, come vuoi (punti grezzi, T, percentili…).'},{k:'note',l:'Note',t:'textarea',r:3});
-  const vals=edit?{data:edit.data,punt:edit.punt,note:edit.note}:{data:today()};
-  formModal(edit?'Modifica test somministrato':'Test somministrato',F,vals,async v=>{
+  const t0=invFind(o.tid);
+  const vals=edit?{_s:edit.sigla+(edit.nome?' · '+edit.nome:''),data:edit.data,punt:edit.punt,note:edit.note}:{data:today()};
+  formModal(edit?'Modifica test somministrato':'Test somministrato'+(t0?' · '+t0.sigla:''),F,vals,async v=>{
     const pid=o.pid||v.pid,tid=o.tid||v.tid,t=invFind(tid),p=pat(pid);
     if(!p)throw new Error('Scegli il paziente.');
     if(!t&&!edit)throw new Error('Scegli lo strumento.');
-    const L=invTestSomm();
     if(edit){edit.data=v.data;edit.punt=v.punt.trim();edit.note=v.note.trim()}
-    else L.push({id:uid(),pid,tid,sigla:t.sigla,nome:t.nome,data:v.data,punt:v.punt.trim(),note:v.note.trim()});
+    else invTestSomm().push({id:uid(),pid,tid,sigla:t.sigla,nome:t.nome,data:v.data,punt:v.punt.trim(),note:v.note.trim()});
     log(edit?'Test somministrato modificato':'Test somministrato aggiunto',(edit?edit.sigla:t.sigla),pid);
-    await save();if(INV.open)invApriScheda(INV.open);render();toast('Salvato.')})}
+    await save();if(INV.open){const s=document.querySelector('.inv-sheet'),y=s?s.scrollTop:0;invApriScheda(INV.open);const s2=document.querySelector('.inv-sheet');if(s2)s2.scrollTop=y}render();toast('Salvato.')})}
 A.tsomAdd=d=>{tsomForm({pid:S.view==='pat'&&S.pid&&!d.tid?S.pid:'',tid:d.tid||''})};
 A.tsomEdit=d=>{const x=invTestSomm().find(y=>y.id===d.id);if(x)tsomForm({edit:x,pid:x.pid,tid:x.tid})};
 A.tsomDel=async d=>{const x=invTestSomm().find(y=>y.id===d.id);if(!x)return;
   if(!await ask('<p>Elimino il collegamento con <b>'+esc(x.sigla)+'</b>?</p><p class="small mut">Si cancellano data, punteggi e note di questa somministrazione.</p>'))return;
   D().testSomm=invTestSomm().filter(y=>y!==x);log('Test somministrato eliminato',x.sigla,x.pid);await save();render()};
-A.tsomVai=d=>{invChiudiScheda();S.pid=d.pid;S.view='pat';S.tab='tsom';render()};
+A.tsomVai=d=>{invChiudiScheda();S.pid=d.pid;S.view='pat';S.tab='tsom';render();try{window.scrollTo(0,0)}catch(e){}};
 
 /* ---------- 10. AVVIO ---------- */
 async function selfTest(){
