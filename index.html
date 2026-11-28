@@ -1712,11 +1712,63 @@ html[data-eff=dark] .nqs .nq.cam .ctile-i{background:#40261C;color:#E9A98B}
   html:root .gate>.gate-theme { position:absolute; z-index:3; }
 }
 
+/* Inventario dei test */
+.inv-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.inv-q{flex:1 1 260px;min-width:0;padding:10px 14px;border:1px solid var(--sand);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+.inv-sort{display:flex;gap:6px;align-items:center}.inv-sort select{padding:8px 10px;border:1px solid var(--sand);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.inv-ages{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0}
+.inv-age{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 4px;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.inv-age b{font-size:18px}.inv-age span{font-size:12px;color:var(--mut)}
+.inv-age[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#FBF3E2}.inv-age[aria-pressed=true] span{color:#E6DAC0}
+.inv-age.zero{opacity:.5}
+.inv-drops,.inv-more{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.inv-more{display:none}.inv-more.show{display:flex}
+.inv-drops{position:relative;z-index:32}.inv-more{position:relative;z-index:31}
+.inv-dd{position:relative}
+.inv-pill{border:1px solid var(--sand);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.inv-pill .n{background:var(--green);color:#FBF3E2;border-radius:99px;font-size:12px;padding:0 7px}
+.inv-car{width:10px;height:10px}
+.inv-dd.open .inv-pill{border-color:var(--green)}
+.inv-panel{position:absolute;z-index:40;top:calc(100% + 6px);left:0;min-width:260px;max-width:min(86vw,360px);max-height:340px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35)}
+.inv-panel .ph{margin:0 0 6px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.inv-opt{display:flex;gap:8px;align-items:center;padding:6px 4px;border-radius:8px;cursor:pointer}
+.inv-opt:hover{background:var(--pri2)}.inv-opt .c{color:var(--mut);font-size:12px}.inv-opt.zero{opacity:.5}
+.inv-ft{display:flex;justify-content:space-between;margin-top:8px}
+.inv-link{border:0;background:none;color:var(--gtx);font:inherit;text-decoration:underline;cursor:pointer;padding:4px}
+.inv-active{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.inv-chip{background:var(--pri2);color:var(--gtx);border-radius:99px;padding:3px 6px 3px 12px;font-size:13px}.inv-chip small{color:var(--mut)}
+.inv-chip button{border:0;background:none;color:inherit;font-size:16px;cursor:pointer;padding:0 6px}
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.inv-card{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;font:inherit;color:var(--ink);cursor:pointer;display:block}
+.inv-card:hover{border-color:var(--green)}
+.inv-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.inv-top h3{margin:0;font-size:17px}
+.inv-av,.inv-tag{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:600;background:var(--paper);border:1px solid var(--line);color:var(--mut)}
+.inv-av.free{background:var(--pri2);color:var(--gtx)}.inv-av.paid{background:var(--terra-bg);color:var(--terra-dark)}
+.inv-nm{margin:4px 0;font-weight:600}.inv-ln{margin:2px 0 8px;font-size:13px;color:var(--mut)}
+.inv-mini{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut)}
+.inv-segs{display:inline-flex;gap:2px}.inv-segs i{width:14px;height:6px;border-radius:2px;background:var(--line);display:block}.inv-segs i.on{background:var(--green-soft)}
+.inv-sh{position:fixed;inset:0;z-index:65}
+.inv-ov{position:absolute;inset:0;background:rgba(40,38,28,.5)}
+.inv-sheet{position:absolute;top:0;right:0;bottom:0;width:min(680px,100%);overflow:auto;background:var(--paper);color:var(--ink);padding:20px 22px calc(30px + env(safe-area-inset-bottom,0px));box-shadow:-18px 0 40px -20px rgba(0,0,0,.4);outline:0}
+.inv-shd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.inv-sheet h2{margin:4px 0}
+.inv-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.inv-facts>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:3px}
+.inv-facts small{color:var(--mut)}
+.inv-sec{margin:18px 0}.inv-sec h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.inv-sec dl{margin:0;display:grid;grid-template-columns:minmax(90px,150px) 1fr;gap:6px 12px}.inv-sec dt{color:var(--mut);font-size:13px}.inv-sec dd{margin:0}
+.inv-sec dt.hl,.inv-sec dd.hl{background:var(--terra-bg);border-radius:6px;padding:2px 6px}
+.inv-sec textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--sand);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:8px}
+.inv-alts{display:flex;gap:6px;flex-wrap:wrap}.inv-alt{border:1px solid var(--sand);background:var(--card);color:var(--ink);border-radius:99px;padding:3px 12px;font:inherit;cursor:pointer}
+.inv-mk{font-size:11px;font-weight:700;color:var(--terra-dark);background:var(--terra-bg);border-radius:4px;padding:0 4px}.inv-mk.w{background:var(--pri2);color:var(--gtx)}
+.inv-pz{margin:0 0 8px;padding-left:18px}
+@media (max-width:640px){.inv-ages{grid-template-columns:repeat(3,1fr)}.inv-sec dl{grid-template-columns:1fr;gap:2px}.inv-sec dt{margin-top:8px}.inv-sheet{width:100%}}
+
 </style></head><body>
 <div id="root"></div><div id="modal"></div><div id="print"></div><div id="toast" role="status" aria-live="polite"></div>
 <noscript>Questa applicazione richiede JavaScript.</noscript>
 <script>
-const APP_VER='2026-10-29 · d01eab4';
+const APP_VER='2026-11-28 · 7f610ad';
 'use strict';
 /* =====================================================================
    ARCHIVIO CLINICO  v0.3  -  file unico, offline, dati cifrati nel browser
@@ -1935,8 +1987,8 @@ function render(){
   if(S.screen==='error'){r.innerHTML=vError();return}
   if(S.screen==='setup'){r.innerHTML=vSetup();return}
   if(S.screen==='lock'){r.innerHTML=vLock();return}
-  const IC={dash:'M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-3H4zM14 8h6V4h-6z',pats:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6M16 4.3a3.5 3.5 0 010 6.4M18.2 14.3c2 .8 3.3 2.7 3.3 5.7',agenda:'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4',np:'M7 3h10v18H7zM10 8h4M10 12h4M10 16h2',fis:'M12 3v18M16.5 7.5c-1-1-2.5-1.5-4.5-1.5-2.5 0-4 1.2-4 3s1.5 2.6 4 3 4 1.2 4 3-1.5 3-4 3c-2 0-3.6-.6-4.8-1.8',imp:'M12 16V5M7.5 9.5L12 5l4.5 4.5M5 15v4h14v-4',mod:'M4 6l8 6 8-6M4 6v12h16V6M4 6h16',sec:'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z',set:'M4 7h8.8M17.2 7H20M4 17h2.8M11.2 17H20M15 4.8a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4zM9 14.8a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4z'};
-  const nav=[['dash','Dashboard','Home'],['pats','Pazienti'],['agenda','Agenda'],['np','Note'],['fis','Fiscale'],['imp','Importa'],['mod','Modelli'],['sec','Sicurezza'],['set','Impostazioni','Opzioni']];
+  const IC={dash:'M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-3H4zM14 8h6V4h-6z',pats:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6M16 4.3a3.5 3.5 0 010 6.4M18.2 14.3c2 .8 3.3 2.7 3.3 5.7',agenda:'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4',np:'M7 3h10v18H7zM10 8h4M10 12h4M10 16h2',inv:'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3',fis:'M12 3v18M16.5 7.5c-1-1-2.5-1.5-4.5-1.5-2.5 0-4 1.2-4 3s1.5 2.6 4 3 4 1.2 4 3-1.5 3-4 3c-2 0-3.6-.6-4.8-1.8',imp:'M12 16V5M7.5 9.5L12 5l4.5 4.5M5 15v4h14v-4',mod:'M4 6l8 6 8-6M4 6v12h16V6M4 6h16',sec:'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z',set:'M4 7h8.8M17.2 7H20M4 17h2.8M11.2 17H20M15 4.8a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4zM9 14.8a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4z'};
+  const nav=[['dash','Dashboard','Home'],['pats','Pazienti'],['agenda','Agenda'],['np','Note'],['inv','Inventario','Test'],['fis','Fiscale'],['imp','Importa'],['mod','Modelli'],['sec','Sicurezza'],['set','Impostazioni','Opzioni']];
   const cur=S.view==='pat'?'pats':S.view,key=S.view+'|'+(S.pid||''),enter=key!==S._k;S._k=key;
   r.innerHTML='<div id="app"><header class="top"><div class="topin"><a class="brand" href="#" data-act="go" data-v="dash" aria-label="Vai alla dashboard">'+DwarfDesign.markMarkup()+DwarfDesign.wordmarkMarkup()+'<span class="brand-t"><span class="brand-name">Archivio clinico</span><span class="brand-role">Simone Cascone · Psicologo</span></span></a><nav aria-label="Navigazione principale">'+
     nav.map(n=>'<button class="'+(cur===n[0]?'on':'')+'" data-act="go" data-v="'+n[0]+'"'+(cur===n[0]?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[n[0]]+'"/></svg><span class="nvl">'+n[1]+'</span><span class="nvs" aria-hidden="true">'+(n[2]||n[1])+'</span></button>').join('')+
@@ -2712,7 +2764,8 @@ function openReadme(){return '﻿Esportazione completa dell’archivio clinico �
 'CONSERVAZIONE\r\n  Tratta questi file come dati sanitari: conservali su un supporto cifrato e cancellali quando non servono più.\r\n'}
 async function buildOpenExport(){
   const d=D(),files=[],J=(n,v)=>files.push({name:'dati/'+n+'.json',data:enc.encode(JSON.stringify(v,null,1))});
-  ['patients','episodes','sessions','dx','scales','tests','instr','tpls','consents','docs','events','appts','tasks','paths','vocab','customScales','formaz','rptTypes','consMods'].forEach(k=>J(k,d[k]||[]));
+  ['patients','episodes','sessions','dx','scales','tests','instr','tpls','consents','docs','events','appts','tasks','paths','vocab','customScales','formaz','rptTypes','consMods','testSomm'].forEach(k=>J(k,d[k]||[]));
+  J('inventario_note',d.invNote||{});
   J('impostazioni',d.set);
   let n=0;
   for(const m of d.docs){const p=await idbGet('docs',m.id);if(!p)continue;files.push({name:'documenti/'+m.id+'_'+String(m.nome).replace(/[^\w.\- ]+/g,'_'),data:new Uint8Array(await decB(S.key,p))});n++}
@@ -3194,9 +3247,9 @@ function plistNew(){
 function vPatNew(){
   const p=pat(S.pid);if(!p||p.deletedAt){S.view='pats';return vPats()}
   const n=(a)=>byP(a,p.id).length,nT=n(D().scales)+n(D().tests)+byP(D().docs,p.id).filter(d=>d.scan).length;
-  const tabs=[['pan','Panoramica',''],['epi','Domande',n(D().episodes)],['dx','Diagnosi',n(D().dx)],['ses','Sedute e note',n(D().sessions)],['doc','Documenti',byP(D().docs,p.id).filter(d=>!d.scan&&!d.audio).length],['test','Test e scale',nT],['con','Consensi',n(D().consents)],['fare','Da fare',faresCount(p)],['pri','Privacy','']];
+  const tabs=[['pan','Panoramica',''],['epi','Domande',n(D().episodes)],['dx','Diagnosi',n(D().dx)],['ses','Sedute e note',n(D().sessions)],['doc','Documenti',byP(D().docs,p.id).filter(d=>!d.scan&&!d.audio).length],['test','Test e scale',nT],['tsom','Test somministrati',n(D().testSomm||[])],['con','Consensi',n(D().consents)],['fare','Da fare',faresCount(p)],['pri','Privacy','']];
   const dup=dupOf(p);let body='';
-  switch(S.tab){case 'pan':body=tPan(p);break;case 'epi':body=tEpi(p);break;case 'dx':body=tDx(p);break;case 'ses':body=tSes(p);break;case 'doc':body=tDoc(p);break;case 'test':body=tTest(p);break;case 'con':body=tCon(p);break;case 'fare':body=tFare(p);break;case 'pri':body=tPri(p)}
+  switch(S.tab){case 'pan':body=tPan(p);break;case 'epi':body=tEpi(p);break;case 'dx':body=tDx(p);break;case 'ses':body=tSes(p);break;case 'doc':body=tDoc(p);break;case 'test':body=tTest(p);break;case 'tsom':body=tTsom(p);break;case 'con':body=tCon(p);break;case 'fare':body=tFare(p);break;case 'pri':body=tPri(p)}
   const lastS=byP(D().sessions,p.id).map(s=>s.data).sort().pop(),nx=byP(D().appts,p.id).filter(a=>a.stato==='previsto'&&a.data>=today()).sort((a,b)=>(a.data+(a.ora||'')).localeCompare(b.data+(b.ora||'')))[0];
   return '<a class="backl" href="#" data-act="go" data-v="pats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Pazienti</a>'+
    '<section class="phd"><div class="phd-top"><span class="av xl '+avTone(p)+'">'+esc(inis(p))+'</span><div class="phd-id"><h1>'+esc(nm(p))+'</h1><div class="phd-m">'+badge(p.stato)+(p.cognome||p.nome?'<span class="codc">'+esc(p.cod||'')+'</span>':'')+grpChip(grpById(p.gid))+''+(age(p.nascita)!=null?'<span class="mt">'+age(p.nascita)+' anni'+(p.genere?' · '+esc(p.genere):'')+'</span>':'')+(isMinor(p)?'<span class="badge warn">minorenne</span>':'')+(p.tags||[]).map(t=>'<span class="tg">'+esc(t)+'</span>').join('')+'</div></div>'+
@@ -8173,6 +8226,301 @@ try{
     if(scaduto)lock()});
   addEventListener('pageshow',()=>{if(bloccoScaduto())lock()});
 }catch(e){}
+
+/* ====================================================================
+   Inventario dei test · schede degli strumenti, filtri, note tue, collegamento ai pazienti
+   - I dati (file JSON che importi tu) NON sono nel codice né nei repository: stanno solo su questo dispositivo,
+     in un database a parte («archivio-inventario»), cifrati con la stessa chiave dell'archivio.
+   - Le note personali stanno dentro l'archivio cifrato: D().invNote = {idStrumento: testo}. Restano dopo una nuova importazione.
+   - I test somministrati stanno nella scheda del paziente: D().testSomm = [{id,pid,tid,sigla,nome,data,punt,note}].
+     Salvano id, sigla e nome: restano leggibili anche se lo strumento sparisce da un'inventario nuovo.
+   - Sul telefono (modalità Raccolta) l'inventario è solo in consultazione: niente note e niente collegamenti.
+   - Nessuna risorsa esterna: nessun font online, nessuna rete.
+   ==================================================================== */
+COMP_V.push('cinv');
+const INV={data:null,loaded:false,loading:false,err:'',q:'',sel:{},more:false,dd:null,sort:'az',open:null,txt:null,at:''};
+const INV_DB='archivio-inventario',INV_MAX_MB=20;
+const INV_ORDER={
+  ambiti:['Personalità','Psicopatologia generale','Trauma','Ansia','Depressione','Alimentazione','Regolazione emotiva','Alessitimia','Sintomi psicotici','Rischio suicidario','Autismo e comunicazione sociale','Sviluppo globale','Intelligenza e abilità cognitive','Neuropsicologia','Funzioni esecutive','Attenzione e comportamento','Linguaggio','Apprendimento','Motricità','Famiglia e parenting','Comportamento adattivo','Funzionamento e disabilità','Qualità della vita','Sonno'],
+  fasce:['Prima infanzia (0-3)','Infanzia (4-10)','Preadolescenza (11-13)','Adolescenza (14-18)','Adulti','Anziani'],
+  chi:['Paziente (self-report)','Persona valutata (prestazione)','Informatore','Genitore','Insegnante','Caregiver intervistato','Clinico'],
+  finalita:['Screening','Diagnosi','Profilo descrittivo','Monitoraggio','Esito','Rischio','Pianificazione del trattamento','Forense','Ricerca'],
+  durata:['Fino a 10 min','11-30 min','Oltre 30 min','Non indicata'],
+  disp:['Gratuito','A pagamento','Licenza','Solo ricerca']};
+const INV_MAIN=[['ambiti','Ambito'],['disturbi','Disturbo'],['fasce','Età'],['chi','Chi risponde'],['metodo','Metodo'],['finalita','Finalità']];
+const INV_MORE=[['costruzione','Costruzione'],['contesti','Contesto'],['durata','Durata'],['disp','Disponibilità']];
+const INV_ALL=INV_MAIN.concat(INV_MORE);
+const INV_AGES=[['Prima infanzia (0-3)','0-3 anni'],['Infanzia (4-10)','4-10 anni'],['Preadolescenza (11-13)','11-13 anni'],['Adolescenza (14-18)','14-18 anni'],['Adulti','Adulti'],['Anziani','Anziani']];
+const INV_AVC={'Gratuito':'free','A pagamento':'paid','Licenza':'lic','Solo ricerca':'res'};
+INV_ALL.forEach(([k])=>INV.sel[k]=new Set());
+const invArr=v=>Array.isArray(v)?v:(v?[v]:[]);
+const invFold=s=>String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+/* testo con **grassetto**, *corsivo*, [esterno] e [≠ slide] */
+const invRich=s=>esc(s).replace(/\[esterno([^\]]*)\]/gi,(m,r)=>'<span class="inv-mk">[ESTERNO]</span>'+(r?r.replace(/^[,:]\s*/,' '):'')).replace(/\[≠ slide([^\]]*)\]/gi,(m,r)=>'<span class="inv-mk w">[≠ SLIDE]</span>'+(r?r.replace(/^[,:]\s*/,' '):'')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^\w*])\*([^*\s][^*]*?)\*(?!\w)/g,'$1<i>$2</i>');
+
+/* ---------- archiviazione: database a parte, cifrato con la chiave dell'archivio ---------- */
+let _invDb=null;
+function invOpen(){return _invDb||(_invDb=new Promise((res,rej)=>{const r=indexedDB.open(INV_DB,1);
+  r.onupgradeneeded=()=>{r.result.createObjectStore('inv')};r.onsuccess=()=>res(r.result);r.onerror=()=>{_invDb=null;rej(r.error)}}))}
+async function invTx(mode,fn){const d=await invOpen();return new Promise((res,rej)=>{const t=d.transaction('inv',mode),rq=fn(t.objectStore('inv'));
+  t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('Operazione annullata'))})}
+const invStrumenti=()=>INV.data?INV.data.strumenti:[];
+function invPrepara(){const T=new Map();invStrumenti().forEach(t=>T.set(t.id,invFold([t.sigla,t.nome,t.autori,t.formato,t.struttura,t.ambiti,t.disturbi,t.scoring,t.note,t.quando,t.finalita_txt].flat().join(' '))));INV.txt=T}
+async function invCarica(){
+  INV.err='';
+  if(!S.key){INV.data=null;INV.loaded=false;return}
+  try{
+    const p=await invTx('readonly',o=>o.get('dati'));
+    if(!p){INV.data=null}
+    else{
+      const o=await decJ(S.key,p);
+      if(invValida(o).ok){INV.data=o;INV.at=p.at||''}else{INV.data=null;INV.err='Il file salvato non è leggibile: importalo di nuovo.'}}
+  }catch(e){INV.data=null;INV.err='L’inventario salvato non si apre con la chiave di questo archivio (succede dopo un ripristino da backup): importa di nuovo il file.'}
+  invPrepara();INV.loaded=true}
+async function invSalva(o){
+  const p=await encJ(S.key,o);p.at=new Date().toISOString();
+  await invTx('readwrite',s=>s.put(p,'dati'));INV.data=o;INV.at=p.at;INV.err='';INV.loaded=true;invPrepara()}
+/* si carica una volta sola per sblocco, in silenzio, poi si ridisegna */
+function invAssicura(){
+  if(INV.loaded||INV.loading||!S.key)return;
+  INV.loading=true;
+  invCarica().catch(()=>{INV.loaded=true}).then(()=>{INV.loading=false;if(S.screen==='app'&&(S.view==='inv'||S.view==='cinv'||S.view==='set'||S.view==='cset'||S.tab==='tsom'))render()})}
+/* alla chiusura dell'archivio l'inventario sparisce dalla memoria */
+const _lockInv=lock;
+lock=function(){INV.data=null;INV.txt=null;INV.loaded=false;INV.loading=false;INV.open=null;INV.dd=null;INV.q='';INV_ALL.forEach(([k])=>INV.sel[k].clear());invChiudiScheda();return _lockInv.apply(this,arguments)};
+
+/* ---------- controllo del file ---------- */
+function invValida(o){
+  const bad=m=>({ok:false,errore:m});
+  if(!o||typeof o!=='object'||Array.isArray(o))return bad('Non è un file di inventario dei test.');
+  if(o.formato!=='inventario-test')return bad('Non è un file di inventario dei test (manca «formato: inventario-test»).');
+  if(typeof o.versione!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(o.versione))return bad('La versione deve essere una data nel formato AAAA-MM-GG.');
+  if(!Array.isArray(o.strumenti)||!o.strumenti.length)return bad('L’elenco degli strumenti manca o è vuoto.');
+  const ids=new Set(),LS=['ambiti','fasce','chi','finalita','contesti','disturbi','costruzione','alternative','fonti'];
+  for(let i=0;i<o.strumenti.length;i++){
+    const t=o.strumenti[i],w='Strumento n. '+(i+1)+(t&&t.sigla?' ('+t.sigla+')':'')+': ';
+    if(!t||typeof t!=='object'||Array.isArray(t))return bad(w+'non è una scheda valida.');
+    for(const k of ['id','sigla','nome'])if(typeof t[k]!=='string'||!t[k].trim())return bad(w+'manca «'+k+'».');
+    if(ids.has(t.id))return bad(w+'l’id «'+t.id+'» è ripetuto.');
+    ids.add(t.id);
+    for(const k of LS)if(t[k]!=null&&!(Array.isArray(t[k])&&t[k].every(x=>typeof x==='string')))return bad(w+'«'+k+'» deve essere un elenco di testi.');
+    for(const k of ['durata_min','durata_max'])if(t[k]!=null&&typeof t[k]!=='number')return bad(w+'«'+k+'» deve essere un numero.');
+    for(const k of ['metodo','disp','nome','sigla'])if(t[k]!=null&&typeof t[k]!=='string')return bad(w+'«'+k+'» deve essere un testo.')}
+  return {ok:true,n:o.strumenti.length}}
+
+/* ---------- importazione (Impostazioni) ---------- */
+function invErrModal(m){modal('<h3>Non importo il file</h3><p>'+esc(m)+'</p><p class="small mut">L’inventario che avevi prima non è stato toccato.</p><div class="row end"><button class="btn pri" data-act="close">Chiudi</button></div>')}
+async function invImporta(testo){
+  let o;try{o=JSON.parse(testo)}catch(e){invErrModal('Il file non è un JSON valido.');return false}
+  const v=invValida(o);if(!v.ok){invErrModal(v.errore);return false}
+  await invCarica();
+  if(INV.data){
+    const ok=await ask('<p>Sostituisco l’inventario con la nuova versione?</p><p><b>Attuale:</b> versione '+esc(INV.data.versione)+' · '+INV.data.strumenti.length+' strumenti<br><b>Nuovo:</b> versione '+esc(o.versione)+' · '+v.n+' strumenti</p><p class="small mut">Le tue note e i test già collegati ai pazienti restano.</p>',{ok:'Sostituisci',danger:false});
+    if(!ok)return false}
+  try{await invSalva(o)}catch(e){invErrModal('Non riesco a salvare: '+(e&&e.message||e));return false}
+  log('Inventario dei test importato','versione '+o.versione+' · '+v.n+' strumenti');
+  toast('Inventario importato: versione '+o.versione+', '+v.n+' strumenti.');render();return true}
+A.invImporta=()=>{pickFile('.json,application/json',async f=>{
+  if(f.size>INV_MAX_MB*1048576){invErrModal('Il file è troppo grande (oltre '+INV_MAX_MB+' MB).');return}
+  let t;try{t=await f.text()}catch(e){invErrModal('Non riesco a leggere il file.');return}
+  await invImporta(t)})};
+A.invRimuovi=async()=>{
+  if(!await ask('<p>Tolgo l’inventario da questo dispositivo?</p><p class="small mut">Le note personali e i test collegati ai pazienti restano. Potrai importare di nuovo il file.</p>',{ok:'Rimuovi'}))return;
+  try{await invTx('readwrite',s=>s.delete('dati'))}catch(e){}
+  INV.data=null;INV.txt=null;INV.loaded=true;INV.err='';invChiudiScheda();log('Inventario dei test rimosso','');render()};
+function invSetCardHTML(){
+  invAssicura();
+  const d=INV.data,comp=isComp();
+  return '<div class="card"><h3>Inventario dei test</h3>'+
+    (d?'<p class="small mut">Importato: versione <b>'+esc(d.versione)+'</b> · <b>'+d.strumenti.length+'</b> strumenti.'+(INV.at?' Caricato il '+esc(fd(INV.at.slice(0,10)))+'.':'')+'</p>':
+       '<p class="small mut">'+(INV.loaded?(INV.err?esc(INV.err):'Nessun inventario importato.'):'Controllo…')+'</p>')+
+    '<p class="small mut">Scegli il file <b>inventario-test-….json</b> (da File, AirDrop o Download). Resta cifrato su questo dispositivo e non passa dai pacchetti né dai repository. Una nuova importazione sostituisce la precedente.</p>'+
+    '<div class="row"><button class="btn pri" data-act="invImporta">'+(d?'Importa una nuova versione':'Importa inventario')+'</button>'+(d?'<button class="btn" data-act="'+(comp?'cgo':'go')+'" data-v="'+(comp?'cinv':'inv')+'">Apri l’inventario</button><button class="btn danger" data-act="invRimuovi">Rimuovi</button>':'')+'</div></div>'}
+const _vSetInv=vSet;
+vSet=function(){return _vSetInv.apply(this,arguments)+invSetCardHTML()};
+const _vCSetInv=vCSet;
+vCSet=function(){return _vCSetInv.apply(this,arguments).replace('<div class="card"><h3>Blocco automatico</h3>',invSetCardHTML()+'<div class="card"><h3>Blocco automatico</h3>')};
+/* sul telefono: una voce anche in Nuovo, così l'inventario è a un tocco */
+const _vCNewInv=vCNew;
+vCNew=function(){return _vCNewInv.apply(this,arguments)+'<div class="card"><h3>Inventario dei test</h3><p class="small mut">Schede degli strumenti, solo da consultare.</p><button class="btn" data-act="cgo" data-v="cinv">Apri l’inventario</button></div>'};
+const _compViewInv=compView;
+compView=function(v){return v==='cinv'?vInv():_compViewInv.apply(this,arguments)};
+const _vMainInv=vMain;
+vMain=function(){return S.view==='inv'?vInv():_vMainInv.apply(this,arguments)};
+
+/* ---------- filtri ---------- */
+function invDurB(t){const d=+t.durata_max||+t.durata_min;if(!d)return['Non indicata'];return[d<=10?'Fino a 10 min':d<=30?'11-30 min':'Oltre 30 min']}
+function invVal(t,k){
+  if(k==='durata')return invDurB(t);
+  if(k==='costruzione'){const c=invArr(t.costruzione);return c.length?c:['Non indicata']}
+  if(k==='disturbi'){const c=invArr(t.disturbi);return c.length?c:['Transdiagnostico / nessuno specifico']}
+  return invArr(t[k])}
+function invOpts(k){
+  const seen=new Set(invStrumenti().flatMap(t=>invVal(t,k)));
+  const o=(INV_ORDER[k]||[]).filter(x=>seen.has(x));
+  [...seen].sort((a,b)=>a.localeCompare(b,'it')).forEach(x=>{if(!o.includes(x))o.push(x)});
+  if(k==='disturbi'||k==='costruzione'){const tail=o.filter(x=>/^(Transdiagnostico|Non indicata)/.test(x));return o.filter(x=>!tail.includes(x)).concat(tail)}
+  return o}
+function invMatch(t,skip){
+  const q=invFold(INV.q.trim());
+  if(q&&!(INV.txt&&INV.txt.get(t.id)||'').includes(q))return false;
+  for(const [k] of INV_ALL){if(k===skip)continue;const s=INV.sel[k];if(s.size&&!invVal(t,k).some(v=>s.has(v)))return false}
+  return true}
+function invLista(){
+  const r=invStrumenti().filter(t=>invMatch(t));
+  const a0=t=>String(invArr(t.ambiti)[0]||'');
+  r.sort((a,b)=>INV.sort==='mod'?a0(a).localeCompare(a0(b),'it')||a.sigla.localeCompare(b.sigla,'it'):
+    INV.sort==='dur'?((+a.durata_max||999)-(+b.durata_max||999))||a.sigla.localeCompare(b.sigla,'it'):
+    a.sigla.localeCompare(b.sigla,'it'));
+  return r}
+function invDur(t){return t.durata_min?(t.durata_min===t.durata_max||!t.durata_max?'circa '+t.durata_min+' min':t.durata_min+'-'+t.durata_max+' min'):''}
+const invSegs=f=>'<span class="inv-segs" aria-hidden="true">'+INV_AGES.map(([a])=>'<i'+(invArr(f).includes(a)?' class="on"':'')+'></i>').join('')+'</span>';
+
+/* ---------- disegno ---------- */
+const INV_CARET='<svg class="inv-car" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+function invAgesHTML(){return INV_AGES.map(([k,l])=>{const c=invStrumenti().filter(t=>invMatch(t,'fasce')&&invArr(t.fasce).includes(k)).length;
+  return '<button type="button" class="inv-age'+(c?'':' zero')+'" data-act="invAge" data-k="'+esc(k)+'" aria-pressed="'+INV.sel.fasce.has(k)+'"><b>'+c+'</b><span>'+l+'</span></button>'}).join('')}
+function invDdHTML([k,lab]){
+  const n=INV.sel[k].size,open=INV.dd===k;
+  return '<div class="inv-dd'+(open?' open':'')+'"><button type="button" class="inv-pill" data-act="invDd" data-k="'+k+'" aria-expanded="'+open+'">'+lab+(n?'<span class="n">'+n+'</span>':'')+INV_CARET+'</button>'+
+    (open?'<div class="inv-panel" role="group" aria-label="'+lab+'"><p class="ph">'+lab+'</p>'+invOpts(k).map(o=>{
+      const c=invStrumenti().filter(t=>invMatch(t,k)&&invVal(t,k).includes(o)).length;
+      return '<label class="inv-opt'+(c?'':' zero')+'"><input type="checkbox" data-ik="'+k+'" value="'+esc(o)+'"'+(INV.sel[k].has(o)?' checked':'')+'><span class="grow">'+esc(o)+'</span><span class="c">'+c+'</span></label>'}).join('')+
+      '<div class="inv-ft"><button type="button" class="inv-link" data-act="invClr" data-k="'+k+'">Deseleziona</button><button type="button" class="inv-link" data-act="invDd" data-k="'+k+'">Chiudi</button></div></div>':'')+'</div>'}
+function invDropsHTML(){
+  const moreN=INV_MORE.reduce((a,[k])=>a+INV.sel[k].size,0);
+  return INV_MAIN.map(invDdHTML).join('')+'<button type="button" class="inv-pill" data-act="invMore" aria-expanded="'+INV.more+'">Altri filtri'+(moreN?'<span class="n">'+moreN+'</span>':'')+INV_CARET+'</button>'}
+function invChipsHTML(){return INV_ALL.flatMap(([k,lab])=>[...INV.sel[k]].map(v=>'<span class="inv-chip"><small>'+lab+':</small> '+esc(v)+'<button type="button" data-act="invRm" data-k="'+k+'" data-v="'+esc(v)+'" aria-label="Togli '+esc(v)+'">×</button></span>')).join('')}
+function invCardsHTML(){
+  const all=invStrumenti(),r=invLista();
+  if(!all.length)return '<div class="card cempty"><p><b>L’inventario è vuoto.</b></p></div>';
+  if(!r.length)return '<div class="card cempty"><p><b>Nessuno strumento con questi filtri.</b></p><p class="small mut">Prova a togliere un filtro.</p></div>';
+  return '<div class="inv-grid">'+r.map(t=>'<button type="button" class="inv-card" data-act="invApri" data-id="'+esc(t.id)+'"><div class="inv-top"><h3>'+esc(t.sigla)+'</h3><span class="inv-av '+(INV_AVC[t.disp]||'')+'">'+esc(t.disp||'')+'</span></div>'+
+    '<p class="inv-nm">'+esc(t.nome)+'</p><p class="inv-ln">'+esc(invArr(t.ambiti).join(' · '))+'</p>'+
+    '<div class="inv-mini">'+invSegs(t.fasce)+'<span>'+esc(t.eta_txt||invArr(t.fasce).join(', '))+'</span></div></button>').join('')+'</div>'}
+function invCountHTML(){const n=invLista().length,t=invStrumenti().length;return n+(n===1?' strumento':' strumenti')+' su '+t}
+function invPaint(){
+  const g=id=>document.getElementById(id);
+  if(g('inv-ages'))g('inv-ages').innerHTML=invAgesHTML();
+  if(g('inv-drops'))g('inv-drops').innerHTML=invDropsHTML();
+  if(g('inv-more')){g('inv-more').innerHTML=INV_MORE.map(invDdHTML).join('');g('inv-more').className='inv-more'+(INV.more?' show':'')}
+  if(g('inv-active'))g('inv-active').innerHTML=invChipsHTML();
+  if(g('inv-count'))g('inv-count').textContent=invCountHTML();
+  if(g('inv-list'))g('inv-list').innerHTML=invCardsHTML()}
+function vInv(){
+  invAssicura();
+  const comp=isComp();
+  let h='<div class="bar"><h1>Inventario dei test</h1>'+(comp?'<button class="btn" data-act="cgo" data-v="cnew">Indietro</button>':'')+'</div>';
+  if(!INV.loaded)return h+'<p class="small mut">Caricamento…</p>';
+  if(!INV.data)return h+'<div class="card cempty"><p><b>'+(INV.err?esc(INV.err):'Nessun inventario importato.')+'</b></p><p class="small mut">Importa il file <b>inventario-test-….json</b> da Impostazioni: resta cifrato su questo dispositivo.</p><button class="btn pri" data-act="invImporta">Importa inventario</button></div>';
+  return h+'<p class="small mut">Versione '+esc(INV.data.versione)+' · '+INV.data.strumenti.length+' strumenti'+(comp?' · solo consultazione':'')+'.</p>'+
+    '<div class="inv-tools"><input type="search" id="inv-q" class="inv-q" placeholder="Cerca: sigla, nome, autori, ambito, disturbo, scoring, note…" value="'+esc(INV.q)+'" aria-label="Cerca negli strumenti" autocomplete="off" autocapitalize="off" spellcheck="false">'+
+    '<label class="inv-sort"><span class="small mut">Ordina</span><select id="inv-sort" aria-label="Ordinamento"><option value="az"'+(INV.sort==='az'?' selected':'')+'>A-Z</option><option value="mod"'+(INV.sort==='mod'?' selected':'')+'>Per ambito</option><option value="dur"'+(INV.sort==='dur'?' selected':'')+'>Per durata</option></select></label>'+
+    '<button type="button" class="btn sm" data-act="invReset">Azzera</button></div>'+
+    '<div class="inv-ages" id="inv-ages" role="group" aria-label="Fasce d’età">'+invAgesHTML()+'</div>'+
+    '<div class="inv-drops" id="inv-drops">'+invDropsHTML()+'</div>'+
+    '<div class="inv-more'+(INV.more?' show':'')+'" id="inv-more">'+INV_MORE.map(invDdHTML).join('')+'</div>'+
+    '<div class="inv-active" id="inv-active">'+invChipsHTML()+'</div>'+
+    '<p class="small mut" id="inv-count" aria-live="polite">'+invCountHTML()+'</p>'+
+    '<div id="inv-list">'+invCardsHTML()+'</div>'}
+/* interazioni */
+A.invDd=d=>{INV.dd=INV.dd===d.k?null:d.k;invPaint()};
+A.invMore=()=>{INV.more=!INV.more;INV.dd=null;invPaint()};
+A.invClr=d=>{INV.sel[d.k].clear();invPaint()};
+A.invRm=d=>{INV.sel[d.k].delete(d.v);invPaint()};
+A.invAge=d=>{const s=INV.sel.fasce;s.has(d.k)?s.delete(d.k):s.add(d.k);invPaint()};
+A.invReset=()=>{INV_ALL.forEach(([k])=>INV.sel[k].clear());INV.q='';INV.dd=null;const i=document.getElementById('inv-q');if(i)i.value='';invPaint()};
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='inv-q'){INV.q=t.value;invPaint()}});
+document.addEventListener('change',e=>{const t=e.target;if(!t)return;
+  if(t.id==='inv-sort'){INV.sort=t.value;invPaint();return}
+  if(t.dataset&&t.dataset.ik){t.checked?INV.sel[t.dataset.ik].add(t.value):INV.sel[t.dataset.ik].delete(t.value);invPaint()}});
+document.addEventListener('click',e=>{if(INV.dd&&e.target&&e.target.closest&&!e.target.closest('.inv-dd')){INV.dd=null;invPaint()}});
+
+/* ---------- scheda dello strumento ---------- */
+const invFind=id=>invStrumenti().find(t=>t.id===id);
+const invTestSomm=()=>D().testSomm||(D().testSomm=[]);
+const invNote=()=>D().invNote||(D().invNote={});
+function invPazienti(tid){
+  const m=new Map();
+  invTestSomm().filter(x=>x.tid===tid).forEach(x=>{const p=pat(x.pid);if(p&&!p.deletedAt){(m.get(p.id)||m.set(p.id,{p,d:[]}).get(p.id)).d.push(x.data||'')}});
+  return [...m.values()]}
+function invSchedaHTML(t){
+  const comp=isComp();
+  const alts=invArr(t.alternative).map(a=>{const m=invStrumenti().find(x=>x.sigla===a);return m?'<button type="button" class="inv-alt" data-act="invApri" data-id="'+esc(m.id)+'">'+esc(a)+'</button>':'<span class="inv-tag">'+esc(a)+'</span>'}).join('');
+  const tg=(l,v)=>invArr(v).length?'<dt>'+l+'</dt><dd>'+invArr(v).map(esc).join(' · ')+'</dd>':'';
+  const row=(l,v,hl)=>v?'<dt'+(hl?' class="hl"':'')+'>'+l+'</dt><dd'+(hl?' class="hl"':'')+'>'+invRich(v)+'</dd>':'';
+  const blk=(h,c)=>c?'<div class="inv-sec"><h4>'+h+'</h4><dl>'+c+'</dl></div>':'';
+  const dur=invDur(t);
+  let h='<div class="inv-shd"><span class="inv-tag">'+esc(invArr(t.ambiti).join(' · '))+'</span><button type="button" class="btn sm" data-act="invChiudi">Chiudi</button></div>'+
+   '<h2 id="inv-dh">'+esc(t.sigla)+'</h2><p class="inv-nm">'+esc(t.nome)+(t.autori?' · '+esc(t.autori):'')+(t.anno?' ('+esc(t.anno)+')':'')+'</p>'+
+   '<div class="inv-facts"><div><small>Età</small><b>'+esc(t.eta_txt||invArr(t.fasce).join(', ')||'—')+'</b>'+invSegs(t.fasce)+'</div><div><small>Durata</small><b>'+esc(dur||'Non indicata')+'</b></div><div><small>Chi risponde</small><b>'+esc(invArr(t.chi).join(', ')||'—')+'</b></div><div><small>Disponibilità</small><b>'+esc(t.disp||'—')+'</b></div></div>'+
+   blk('Classificazione',tg('Ambito',t.ambiti)+tg('Disturbo specifico',invVal(t,'disturbi'))+tg('Età',t.fasce)+tg('Chi risponde',t.chi)+tg('Metodo',t.metodo)+tg('Finalità',t.finalita)+tg('Contesto',t.contesti)+tg('Costruzione',invVal(t,'costruzione'))+row('Durata',dur))+
+   blk('Scheda tecnica',row('Formato',t.formato)+row('Struttura e sottoscale',t.struttura)+row('Target',t.target||t.eta_txt)+row('Finalità',t.finalita_txt)+row('Somministrazione',t.somministrazione)+row('Scoring',t.scoring)+row('Soglie',t.soglie,1)+row('Psicometria',t.psicometria))+
+   blk('Uso clinico',row('Quando usarlo',t.quando)+row('Punti di forza',t.forza)+row('Limiti',t.limiti)+row('Casi di riferimento',t.casi)+row('Note',t.note))+
+   (alts?'<div class="inv-sec"><h4>Alternative e strumenti collegati</h4><div class="inv-alts">'+alts+'</div></div>':'')+
+   blk('Disponibilità',row('Stato',t.disp)+row('Dettagli',t.disp_txt)+row('Edizione italiana',t.ed_it))+
+   (invArr(t.fonti).length?'<div class="inv-sec"><details><summary>Fonti ('+invArr(t.fonti).length+')</summary><ul>'+invArr(t.fonti).map(f=>'<li class="small">'+esc(f)+'</li>').join('')+'</ul></details></div>':'');
+  if(!comp){
+    const P=invPazienti(t.id);
+    h+='<div class="inv-sec"><h4>Pazienti a cui l’ho somministrato</h4>'+(P.length?'<ul class="inv-pz">'+P.map(x=>'<li><a href="#" data-act="tsomVai" data-pid="'+x.p.id+'">'+esc(nm(x.p))+'</a> <span class="small mut">'+x.d.sort().map(d=>d?fd(d):'senza data').join(' · ')+'</span></li>').join('')+'</ul>':'<p class="small mut">Nessuno finora.</p>')+
+      '<button type="button" class="btn sm" data-act="tsomAdd" data-tid="'+esc(t.id)+'">Registra una somministrazione</button></div>'+
+      '<div class="inv-sec"><h4>Le mie note</h4><textarea id="inv-note" rows="5" placeholder="Appunti personali su questo strumento (cifrati nell’archivio)">'+esc(invNote()[t.id]||'')+'</textarea>'+
+      '<div class="row"><button type="button" class="btn pri" data-act="invNotaSalva" data-id="'+esc(t.id)+'">Salva nota</button></div></div>'}
+  return h+'<p class="small mut" style="margin-top:16px">Verifica: '+esc(t.verifica||'—')+'</p>'}
+function invChiudiScheda(){INV.open=null;const o=document.getElementById('inv-sh');if(o)o.remove()}
+A.invChiudi=invChiudiScheda;
+function invApriScheda(id){
+  const t=invFind(id);if(!t)return false;
+  INV.open=id;
+  let el=document.getElementById('inv-sh');
+  if(!el){el=document.createElement('div');el.id='inv-sh';el.className='inv-sh';document.body.appendChild(el)}
+  el.innerHTML='<div class="inv-ov" data-act="invChiudi"></div><aside class="inv-sheet" role="dialog" aria-modal="true" aria-labelledby="inv-dh" tabindex="-1">'+invSchedaHTML(t)+'</aside>';
+  const s=el.querySelector('.inv-sheet');if(s){s.scrollTop=0;try{s.focus()}catch(e){}}
+  return true}
+A.invApri=async d=>{if(!INV.loaded)await invCarica();invApriScheda(d.id)};
+A.invNotaSalva=async d=>{
+  const a=document.getElementById('inv-note');if(!a)return;
+  const v=a.value.trim(),N=invNote();
+  if(v)N[d.id]=v;else delete N[d.id];
+  await save();toast(v?'Nota salvata.':'Nota eliminata.')};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&INV.open&&!($('#modal')&&$('#modal').innerHTML))invChiudiScheda()});
+
+/* ---------- test somministrati (scheda del paziente) ---------- */
+const tsomOf=p=>invTestSomm().filter(x=>x.pid===p.id);
+function tTsom(p){
+  invAssicura();
+  const L=tsomOf(p).sort((a,b)=>(b.data||'').localeCompare(a.data||'')||String(a.sigla).localeCompare(String(b.sigla)));
+  let h='<div class="bar"><h3 style="margin:0">Test somministrati</h3><button class="btn pri" data-act="tsomAdd">+ Aggiungi test</button></div>'+
+    '<p class="small mut">Scegli lo strumento dall’inventario, la data e scrivi tu punteggi e note. Il collegamento tiene id e sigla: resta leggibile anche se lo strumento sparisce da un inventario nuovo.</p>';
+  if(!L.length)return h+'<div class="card cempty"><p><b>Nessun test registrato per questo paziente.</b></p></div>';
+  return h+L.map(x=>{const t=invFind(x.tid);
+    return '<div class="card inv-som"><div class="bar"><div><b>'+(t?'<a href="#" data-act="invApri" data-id="'+esc(x.tid)+'">'+esc(x.sigla)+'</a>':esc(x.sigla))+'</b> <span class="small mut">'+esc(x.nome||'')+(t?'':' · non più nell’inventario')+'</span></div><span class="small">'+(x.data?esc(fd(x.data)):'senza data')+'</span></div>'+
+      (x.punt?'<p><span class="small mut">Punteggi</span><br>'+esc(x.punt).replace(/\n/g,'<br>')+'</p>':'')+(x.note?'<p><span class="small mut">Note</span><br>'+esc(x.note).replace(/\n/g,'<br>')+'</p>':'')+
+      '<div class="row"><button class="btn sm" data-act="tsomEdit" data-id="'+x.id+'">Modifica</button><button class="btn sm danger" data-act="tsomDel" data-id="'+x.id+'">Elimina</button></div></div>'}).join('')}
+async function tsomForm(o){
+  if(!INV.loaded)await invCarica();
+  if(!INV.data){modal('<h3>Serve l’inventario</h3><p>Per collegare un test importa prima l’inventario da Impostazioni.</p><div class="row end"><button class="btn pri" data-act="close">Chiudi</button></div>');return}
+  const edit=o.edit,pz=D().patients.filter(p=>!p.deletedAt).sort((a,b)=>nm(a).localeCompare(nm(b),'it'));
+  const F=[];
+  if(!o.pid)F.push({k:'pid',l:'Paziente',t:'select',req:1,o:[['','Scegli…']].concat(pz.map(p=>[p.id,nm(p)]))});
+  if(!o.tid)F.push({k:'tid',l:'Strumento',t:'select',req:1,o:[['','Scegli…']].concat(invStrumenti().slice().sort((a,b)=>a.sigla.localeCompare(b.sigla,'it')).map(t=>[t.id,t.sigla+' · '+t.nome]))});
+  F.push({k:'data',l:'Data',t:'date',req:1},{k:'punt',l:'Punteggi',t:'textarea',r:3,h:'Scrivili tu, come vuoi (punti grezzi, T, percentili…).'},{k:'note',l:'Note',t:'textarea',r:3});
+  const vals=edit?{data:edit.data,punt:edit.punt,note:edit.note}:{data:today()};
+  formModal(edit?'Modifica test somministrato':'Test somministrato',F,vals,async v=>{
+    const pid=o.pid||v.pid,tid=o.tid||v.tid,t=invFind(tid),p=pat(pid);
+    if(!p)throw new Error('Scegli il paziente.');
+    if(!t&&!edit)throw new Error('Scegli lo strumento.');
+    const L=invTestSomm();
+    if(edit){edit.data=v.data;edit.punt=v.punt.trim();edit.note=v.note.trim()}
+    else L.push({id:uid(),pid,tid,sigla:t.sigla,nome:t.nome,data:v.data,punt:v.punt.trim(),note:v.note.trim()});
+    log(edit?'Test somministrato modificato':'Test somministrato aggiunto',(edit?edit.sigla:t.sigla),pid);
+    await save();if(INV.open)invApriScheda(INV.open);render();toast('Salvato.')})}
+A.tsomAdd=d=>{tsomForm({pid:S.view==='pat'&&S.pid&&!d.tid?S.pid:'',tid:d.tid||''})};
+A.tsomEdit=d=>{const x=invTestSomm().find(y=>y.id===d.id);if(x)tsomForm({edit:x,pid:x.pid,tid:x.tid})};
+A.tsomDel=async d=>{const x=invTestSomm().find(y=>y.id===d.id);if(!x)return;
+  if(!await ask('<p>Elimino il collegamento con <b>'+esc(x.sigla)+'</b>?</p><p class="small mut">Si cancellano data, punteggi e note di questa somministrazione.</p>'))return;
+  D().testSomm=invTestSomm().filter(y=>y!==x);log('Test somministrato eliminato',x.sigla,x.pid);await save();render()};
+A.tsomVai=d=>{invChiudiScheda();S.pid=d.pid;S.view='pat';S.tab='tsom';render()};
 
 /* ---------- 10. AVVIO ---------- */
 async function selfTest(){
