@@ -1,5 +1,5 @@
 /* Archivio clinico - funzionamento senza rete. Conserva solo i file dell'app, mai dati. */
-const V='ac-27206e2e0297';
+const V='ac-4d0ed179d1fc';
 const FILES=["./", "./index.html", "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./vendor/pdf.min.mjs", "./vendor/pdf.worker.min.mjs", "./vendor/pdf.worker.avvio.mjs", "./vendor/stream-iter.mjs", "./vendor/pdfjs-LICENSE.txt"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))));});
 self.addEventListener('message',e=>{if(e.data==='attiva')self.skipWaiting()});

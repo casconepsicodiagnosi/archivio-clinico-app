@@ -1877,11 +1877,63 @@ html[data-eff=dark] .nqs .nq.cam .ctile-i{background:#40261C;color:#E9A98B}
 @keyframes invUp{from{transform:translateY(40px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.inv-sheet,.inv-ov,.inv-panel,.inv-dd-bg{animation:none}.inv-card{transition:none}}
 
+
+/* Modelli per candidature lavorative · solo variabili del tema, così chiaro e scuro vengono da soli */
+.cand h1{margin-bottom:12px}
+.cand-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.cand-kpi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 10px}
+.cand-kpi b{display:block;font:400 24px/1.1 var(--f-d);color:var(--gtx)}
+.cand-kpi span{font-size:12px;color:var(--mut)}
+.cand-kpi .a b{color:var(--terra)}
+.cand-tabs{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.cand-tabs button{border:1px solid var(--sand);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-size:15px;font-weight:600;min-height:44px;cursor:pointer}
+.cand-tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#FBF3E2}
+.cand-fil{display:grid;gap:8px;margin:0 0 10px}
+.cand-seg{display:flex;border:1px solid var(--sand);border-radius:999px;overflow:hidden;background:var(--card)}
+.cand-seg button{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;padding:0 6px;min-height:42px;cursor:pointer}
+.cand-seg button[aria-pressed=true]{background:var(--pri2);color:var(--gtx);font-weight:700}
+#cand-q,.cand-sel select{width:100%;box-sizing:border-box;border:1px solid var(--sand);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:10px 14px;min-height:44px}
+.cand-sel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cand-chk{display:flex;align-items:center;gap:8px;font-size:15px;min-height:40px}
+.cand-chk input{width:20px;height:20px;accent-color:var(--green-soft)}
+.cand-grp{margin:18px 0 8px;font:600 13px/1.2 var(--f-b,inherit);letter-spacing:.14em;text-transform:uppercase;color:var(--terra-dark)}
+.cand-it{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sand);border-radius:18px;padding:12px 14px;margin:0 0 8px;display:grid;gap:6px}
+.cand-it.p-Alta{border-left-color:var(--green-soft)}.cand-it.p-Media{border-left-color:var(--terra)}
+.cand-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.cand-nm{border:0;background:none;padding:0;text-align:left;font:500 18px/1.2 var(--f-d);color:var(--gtx);cursor:pointer}
+.cand-st{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap;background:var(--pri2);color:var(--gtx)}
+.cand-st.s1{background:var(--terra-bg);color:var(--terra-dark)}.cand-st.s5{background:var(--terra-bg);color:var(--terra-dark)}
+.cand-st.s4,.cand-st.s6{background:var(--cream-2);color:var(--mut)}
+.cand-ok{color:var(--green-soft);font-weight:600}
+.cand-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cand-tg{font-size:13px;border-radius:999px;padding:3px 10px;background:var(--cream-2);color:var(--body)}
+.cand-mo{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--terra);color:var(--terra-dark);background:none;border-radius:999px;padding:4px 11px;min-height:32px;cursor:pointer}
+.cand-lt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 8px;font:inherit;color:var(--ink);cursor:pointer}
+.cand-lt b{font:400 26px/1 var(--f-d);color:var(--terra);min-width:22px}
+.cand-lt span{display:grid;gap:2px}.cand-lt small{color:var(--mut);font-size:13px}
+.cand-agg{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px;justify-items:start}
+.cand-dlg{display:grid;gap:12px;padding:2px 4px}
+.cand-dlg h3{margin:0}
+.cand-f{display:grid;grid-template-columns:6.5em 1fr;gap:8px;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.cand-f>span:first-child{color:var(--mut)}
+.cand-f a,.cand-prof a{color:var(--gtx);overflow-wrap:anywhere}
+.cand-cp{font:inherit;font-size:12px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:2px 8px;cursor:pointer}
+.cand-prof{background:var(--pri2);border-left:4px solid var(--green-soft);border-radius:14px;padding:10px 12px;font-size:14px}
+.cand-prof ul{margin:6px 0 0;padding-left:18px}.cand-prof li{margin:3px 0}.cand-prof p{margin:6px 0 0}
+.cand-hint,.cand-warn{background:var(--terra-bg);border-left:4px solid var(--terra);border-radius:14px;padding:10px 12px;font-size:14px}
+.cand-lab{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.cand-lab input,.cand-lab select,.cand-lab textarea{width:100%;box-sizing:border-box;border:1px solid var(--sand);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:10px 12px}
+#cand-body{min-height:300px;line-height:1.5;font-size:15px}
+.cand-vv{max-width:100%}
+.cand-cvb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--cream-2);border-radius:14px;padding:10px 12px;font-size:14px}
+.cand-btns{flex-wrap:wrap;gap:8px}
+.cand-vuoto{display:grid;gap:10px;justify-items:start}
+
 </style></head><body>
 <div id="root"></div><div id="modal"></div><div id="print"></div><div id="toast" role="status" aria-live="polite"></div>
 <noscript>Questa applicazione richiede JavaScript.</noscript>
 <script>
-const APP_VER='2026-11-28 · 4131149';
+const APP_VER='2026-12-14 · 4131149';
 'use strict';
 /* =====================================================================
    ARCHIVIO CLINICO  v0.3  -  file unico, offline, dati cifrati nel browser
@@ -8698,6 +8750,188 @@ async function selfTest(){
   const e=await encB(k,enc.encode('ok'));if(dec.decode(await decB(k,e))!=='ok')throw new Error('cifratura');
   await idbPut('kv','_test',1);await idbDel('kv','_test');
 }
+/* ---------- Modelli per candidature lavorative (solo telefono) ----------
+   Elenco di cooperative ed enti (Ragusa, Siracusa, Catania), lettere di presentazione in due versioni, curriculum PDF.
+   Lo aggiunge SOLO sorgenti/web/build_web.py: l'app del Mac non lo contiene.
+   I contenuti NON sono nel codice (che è pubblico su GitHub Pages): si caricano una volta da un file .json
+   e restano cifrati con la chiave dell'archivio in un database a parte («archivio-candidature»), insieme a stati e note.
+   Non sono dati di pazienti e non entrano nei pacchetti verso il Mac. */
+COMP_V.push('ccand');
+const CAND={dati:null,stato:{},tab:'enti',f:{p:'',q:'',pr:'',st:'',mail:false},carico:null,lt:null};
+const CAND_STATI=['Da contattare','Mail inviata','Risposta ricevuta','Visita fatta','Nessuna risposta','Da verificare','Chiuso'];
+const CAND_PROV={RG:'Ragusa',SR:'Siracusa',CT:'Catania'},CAND_PO={Alta:0,Media:1,Bassa:2};
+
+/* ---- database proprio, cifrato con la chiave dell'archivio ---- */
+let _candDb=null;
+function candOpen(){return _candDb||(_candDb=new Promise((res,rej)=>{const r=indexedDB.open('archivio-candidature',1);
+  r.onupgradeneeded=()=>{r.result.createObjectStore('kv')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+async function candTx(mode,fn){const d=await candOpen();return new Promise((res,rej)=>{const t=d.transaction('kv',mode),rq=fn(t.objectStore('kv'));
+  t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('Operazione annullata'))})}
+async function candLeggi(k){const p=await candTx('readonly',o=>o.get(k));return p?decJ(S.key,p):null}
+async function candScrivi(k,v){const p=await encJ(S.key,v);await candTx('readwrite',o=>o.put(p,k))}
+async function candCarica(){
+  if(CAND.dati)return;if(CAND.carico)return CAND.carico;
+  CAND.carico=(async()=>{try{CAND.dati=await candLeggi('dati');CAND.stato=(await candLeggi('stato'))||{};if(CAND.dati)candPrepara()}
+    catch(e){CAND.err='Non riesco ad aprire i dati delle candidature: '+e.message}finally{CAND.carico=null}})();
+  return CAND.carico}
+let _candT=null;
+function candSalvaStato(){clearTimeout(_candT);_candT=setTimeout(()=>{candScrivi('stato',CAND.stato).catch(e=>toast('Errore: '+e.message))},400)}
+
+/* ---- modelli di lettera per tipologia ---- */
+const CAND_KW=[[1,/riabilit|autism|aba|età evolutiva|disabil/i],[2,/minor|famigl|consultor|donne con figli/i],[3,/migrant|sai\b|\(sai\)/i],[4,/salute mentale|dipendenz/i],[5,/anzian|palliativ/i],[7,/formazion/i],[6,/consorz|servizi sociali|sportello|annuncio|cooperativa|elenco|domiciliare/i]];
+function candModelli(tip){const out=[];for(const part of String(tip).split('/')){for(const [n,re] of CAND_KW){if(re.test(part)&&!out.includes(n)){out.push(n);break}}}return out.length?out:[6]}
+function candPrepara(){const P=CAND.dati.P||{};
+  CAND.dati.D.forEach(r=>{r.m=candModelli(r.t);const p=P[r.id];
+    if(p&&p.email_candidature&&p.email_candidature.e&&!r.em.some(m=>m.e===p.email_candidature.e))r.em.unshift({e:p.email_candidature.e,l:'candidature, trovata nella ricerca'})})}
+const candSt=r=>{const s=CAND.stato[r.id];return s&&s.s!=null?s.s:(r.s||0)};
+const candProf=r=>(CAND.dati.P||{})[r.id]||null;
+const candSafe=u=>typeof u==='string'&&u.startsWith('https://')?u:null;
+
+/* ---- composizione della lettera ---- */
+const CAND_TIP={riabilitazione:'riabilitazione',autismo:'autismo','autismo (aba)':'autismo','età evolutiva':'bambini e ragazzi',disabilità:'disabilità',minori:'minori',famiglia:'famiglie',famiglie:'famiglie','donne con figli':'mamme con bambini',migranti:'accoglienza','migranti (sai)':'accoglienza','salute mentale':'salute mentale',dipendenze:'dipendenze',anziani:'anziani','cure palliative':'cure palliative',cooperativa:'servizi alla persona',consorzio:'servizi sociali','servizi sociali':'servizi sociali',"sportello d'ascolto":'ascolto e sostegno',formazione:'formazione','assistenza domiciliare':'assistenza domiciliare'};
+function candTipFrase(t){const a=[...new Set(String(t).split('/').map(x=>CAND_TIP[x.trim().toLowerCase()]).filter(Boolean))];return a.length?a.join(' e '):'servizi alla persona'}
+function candLuogo(r){if(/^prov/i.test(r.c))return 'in provincia di '+CAND_PROV[r.p];return r.c.includes('/')?r.c.split('/').map(s=>s.trim()).join(' e '):r.c}
+function candAggancio(r){if(!r)return '[Una frase su di loro.]';const p=candProf(r);if(p&&p.aggancio)return p.aggancio.trim();
+  return /^prov/i.test(r.c)?'So che vi occupate di '+candTipFrase(r.t)+' '+candLuogo(r)+'.':'So che a '+candLuogo(r)+' vi occupate di '+candTipFrase(r.t)+'.'}
+function candVicino(r){if(!r)return '';
+  if(/^prov/i.test(r.c))return r.p==='RG'?'Lavoro a Ragusa, quindi per me siete vicini.':'Abito in provincia di Ragusa e mi sposto volentieri in provincia di '+CAND_PROV[r.p]+'.';
+  if(r.c==='Ragusa')return 'Ho lo studio a Ragusa, quindi per me siete vicinissimi.';
+  if(r.p==='RG')return 'Lavoro a Ragusa, quindi '+candLuogo(r)+' per me '+(r.c.includes('/')?'sono vicine':'è vicina')+'.';
+  return 'Abito in provincia di Ragusa e mi sposto volentieri fino a '+candLuogo(r)+'.'}
+function candSaluto(r){const p=r&&candProf(r);return p&&p.referente&&p.referente.nome?'Gentile '+p.referente.nome+',':'Buongiorno,'}
+function candComponi(n,r,vi){const l=CAND.dati.LET[n-1];
+  const map={'{SALUTO}':candSaluto(r),'{AGGANCIO}':candAggancio(r),'{VICINO}':candVicino(r),'{ENTE}':r?r.n:'[nome ente]','{MODICA}':r&&r.c==='Modica'&&n!==3&&n!==7?'Conosco quindi già un po\' la rete dei servizi di Modica. ':''};
+  const fill=s=>s.replace(/\{[A-Z]+\}/g,k=>map[k]!=null?map[k]:'').replace(/ {2,}/g,' ').replace(/ +\n/g,'\n').trim();
+  const body=l.v[vi].map(fill).filter(Boolean).join('\n\n')+'\n\nVi allego il curriculum. Grazie dell\'attenzione.\n\n'+CAND.dati.SIG;
+  return {o:fill(r?l.o[0]:(l.o.find(x=>!x.includes('{ENTE}'))||l.o[0])),b:body}}
+
+/* ---- schermata ---- */
+function vCCand(){
+  if(!CAND.dati){
+    if(!CAND.err&&!CAND.provato){CAND.provato=true;candCarica().then(()=>{if(S.view==='ccand')render()})}
+    return '<h1>Modelli per candidature lavorative</h1>'+(CAND.err?'<p class="cand-warn">'+esc(CAND.err)+'</p>':'')+
+     '<div class="card cand-vuoto"><p><b>Carica il file delle candidature</b></p><p class="small mut">Il file (.json) contiene enti, lettere e curriculum. Lo carichi una volta: resta cifrato su questo telefono, separato dall’archivio clinico, e non va al Mac.</p>'+
+     '<button class="btn pri" data-act="candImporta">Scegli il file</button></div>'}
+  const T=[['enti','Enti'],['lettere','Lettere'],['cv','Curriculum']];
+  return '<div class="cand"><h1>Modelli per candidature lavorative</h1>'+candKpi()+
+   '<div class="cand-tabs" role="tablist">'+T.map(t=>'<button role="tab" data-act="candTab" data-t="'+t[0]+'" aria-selected="'+(CAND.tab===t[0])+'">'+t[1]+'</button>').join('')+'</div>'+
+   (CAND.tab==='enti'?candEnti():CAND.tab==='lettere'?candLettere():candCv())+'</div>'}
+function candKpi(){const D=CAND.dati.D,n=f=>D.filter(f).length;
+  return '<div class="cand-kpi"><div><b>'+D.length+'</b><span>enti</span></div><div><b>'+n(r=>r.em.length)+'</b><span>con mail</span></div><div class="a"><b>'+n(r=>[1,2,3,4].includes(candSt(r)))+'</b><span>contattati</span></div><div><b>'+n(r=>[2,3].includes(candSt(r)))+'</b><span>risposte</span></div></div>'}
+function candEnti(){const f=CAND.f;
+  return '<div class="cand-fil"><div class="cand-seg" role="group" aria-label="Provincia">'+[['','Tutte'],['RG','Ragusa'],['SR','Siracusa'],['CT','Catania']].map(p=>'<button data-act="candProv" data-p="'+p[0]+'" aria-pressed="'+(f.p===p[0])+'">'+p[1]+'</button>').join('')+'</div>'+
+   '<input id="cand-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Cerca ente, comune, tipologia…" value="'+esc(f.q)+'">'+
+   '<div class="cand-sel"><select id="cand-pr" aria-label="Priorità"><option value="">Ogni priorità</option>'+['Alta','Media','Bassa'].map(x=>'<option'+(f.pr===x?' selected':'')+'>'+x+'</option>').join('')+'</select>'+
+   '<select id="cand-st" aria-label="Stato"><option value="">Ogni stato</option>'+CAND_STATI.map((x,i)=>'<option value="'+i+'"'+(f.st===String(i)?' selected':'')+'>'+x+'</option>').join('')+'</select></div>'+
+   '<label class="cand-chk"><input type="checkbox" id="cand-mail"'+(f.mail?' checked':'')+'> Solo con mail</label></div><div id="cand-list">'+candListaHTML()+'</div>'}
+function candListaHTML(){const f=CAND.f,P=CAND.dati.P||{};
+  const L=CAND.dati.D.filter(r=>(!f.p||r.p===f.p)&&(!f.pr||r.pr===f.pr)&&(f.st===''||candSt(r)===+f.st)&&(!f.mail||r.em.length)&&(!f.q||[r.n,r.c,r.t,r.no,r.a].join(' ').toLowerCase().includes(f.q.toLowerCase())));
+  L.sort((a,b)=>CAND_PO[a.pr]-CAND_PO[b.pr]||(!!(P[b.id]&&P[b.id].aggancio))-(!!(P[a.id]&&P[a.id].aggancio))||(b.em.length>0)-(a.em.length>0)||a.c.localeCompare(b.c)||a.n.localeCompare(b.n));
+  if(!L.length)return '<p class="small mut cand-nulla">Nessun ente con questi filtri.</p>';
+  const G={};L.forEach(r=>(G[r.pr]=G[r.pr]||[]).push(r));
+  return '<p class="small mut">'+L.length+' di '+CAND.dati.D.length+'</p>'+Object.keys(G).map(k=>'<h3 class="cand-grp">Priorità '+k.toLowerCase()+' · '+G[k].length+'</h3>'+G[k].map(candCard).join('')).join('')}
+function candCard(r){const s=candSt(r),p=candProf(r);
+  return '<div class="cand-it p-'+esc(r.pr)+'"><div class="cand-top"><button class="cand-nm" data-act="candEnte" data-id="'+r.id+'">'+esc(r.n)+'</button><span class="cand-st s'+s+'">'+CAND_STATI[s]+'</span></div>'+
+   '<div class="small mut">'+esc(r.c)+' · '+CAND_PROV[r.p]+(p&&p.aggancio?' · <span class="cand-ok">✓ lettera personalizzata</span>':'')+'</div>'+
+   '<div class="cand-row"><span class="cand-tg">'+esc(r.t)+'</span>'+r.m.map(n=>'<button class="cand-mo" data-act="candLettera" data-n="'+n+'" data-id="'+r.id+'">Modello '+n+'</button>').join('')+
+   '<span class="small mut">'+(r.em.length?'✉ '+r.em.length:'')+(r.ph?(r.em.length?' · ':'')+'☎':'')+'</span></div></div>'}
+function candLettere(){
+  return '<p class="small mut">Sette lettere, ognuna in due versioni e con il suo curriculum. Dalla scheda di un ente si aprono già compilate; qui ci sono le versioni generiche.</p>'+
+   CAND.dati.LET.map(l=>'<button class="cand-lt" data-act="candLettera" data-n="'+l.n+'" data-id=""><b>'+l.n+'</b><span>'+esc(l.t)+'<small>CV: '+esc(l.cvl)+'</small></span></button>').join('')}
+function candCv(){
+  return '<p class="small mut">Tocca un curriculum per condividerlo: puoi salvarlo in File o allegarlo direttamente a una mail.</p>'+
+   CAND.dati.LET.map(l=>'<button class="cand-lt" data-candcv="'+l.n+'"><b>'+l.n+'</b><span>'+esc(l.cvl)+'<small>'+esc(l.cvf)+'</small></span></button>').join('')+
+   '<div class="cand-agg"><p class="small mut">Hai un file aggiornato (nuovi enti, lettere o CV)? Sostituisce i contenuti e tiene i tuoi stati e le note.</p><button class="btn" data-act="candImporta">Carica un file aggiornato</button></div>'}
+
+/* ---- scheda dell'ente ---- */
+function candCampo(l,v){return v?'<div class="cand-f"><span>'+l+'</span><span>'+v+'</span></div>':''}
+function candProfHTML(r){const p=candProf(r);if(!p)return '';
+  if(!p.trovato&&!(p.fatti||[]).length)return '<div class="cand-hint">Nella ricerca non ho trovato informazioni affidabili su questo ente.'+(p.avvisi?' '+esc(p.avvisi):'')+'</div>';
+  const li=(p.fatti||[]).map(f=>'<li>'+esc(f.t)+(candSafe(f.url)?' · <a href="'+esc(f.url)+'" target="_blank" rel="noopener">fonte</a>':'')+'</li>').join('');
+  const ref=p.referente&&p.referente.nome?'<p><b>Referente:</b> '+esc(p.referente.nome)+(p.referente.ruolo?', '+esc(p.referente.ruolo):'')+'</p>':'';
+  const lk=[candSafe(p.sito)&&'<a href="'+esc(p.sito)+'" target="_blank" rel="noopener">Sito</a>',candSafe(p.lavora_con_noi)&&'<a href="'+esc(p.lavora_con_noi)+'" target="_blank" rel="noopener">Lavora con noi</a>'].filter(Boolean).join(' · ');
+  return '<div class="cand-prof"><b>Cosa fanno</b><ul>'+li+'</ul>'+ref+(lk?'<p>'+lk+'</p>':'')+(p.avvisi?'<p>⚠ '+esc(p.avvisi)+'</p>':'')+'</div>'}
+A.candEnte=d=>{const r=CAND.dati.D[+d.id];if(!r)return;const s=CAND.stato[r.id]||{};
+  const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([r.n,r.a,r.c].filter(Boolean).join(', '));
+  const mails=r.em.map(m=>'<div><a href="mailto:'+esc(m.e)+'">'+esc(m.e)+'</a>'+(m.l?' <span class="small mut">('+esc(m.l)+')</span>':'')+' <button class="cand-cp" data-candcopia="'+esc(m.e)+'">Copia</button></div>').join('');
+  const fonti=(r.f||[]).map(f=>({MUR:'Elenco MUR strutture per il tirocinio',UniCT:'Elenco tirocini Università di Catania',UniMe:'Elenco tirocini Università di Messina'}[f])).filter(Boolean).join('<br>');
+  modal('<div class="cand-dlg"><h3>'+esc(r.n)+'</h3><p class="small mut">'+esc(r.c)+' · '+CAND_PROV[r.p]+' · '+esc(r.t)+' · priorità '+esc(r.pr).toLowerCase()+'</p>'+candProfHTML(r)+
+   candCampo('Indirizzo',esc(r.a||'—')+', '+esc(r.c)+'<br><a href="'+maps+'" target="_blank" rel="noopener">Apri in Mappe</a>')+
+   candCampo('Telefono',r.ph?'<a href="tel:'+esc(r.ph.replace(/[^\d+]/g,''))+'">'+esc(r.ph)+'</a>':'<span class="mut">Non trovato: chiedi in sede</span>')+
+   candCampo('Email',mails||'<span class="mut">Non trovata: porta la lettera stampata o usa il modulo del sito</span>')+
+   candCampo('Note',esc(r.no))+candCampo('Elenco',fonti)+
+   '<label class="cand-lab">Stato<select id="cand-est" data-id="'+r.id+'">'+CAND_STATI.map((x,i)=>'<option value="'+i+'"'+(i===candSt(r)?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
+   '<label class="cand-lab">Le tue note<textarea id="cand-eno" data-id="'+r.id+'" rows="3" placeholder="Data di invio, referente, esito…">'+esc(s.n||'')+'</textarea></label>'+
+   '<div class="row end cand-btns">'+r.m.map(n=>'<button class="btn pri" data-act="candLettera" data-n="'+n+'" data-id="'+r.id+'">Prepara la mail · Modello '+n+'</button>').join('')+'<button class="btn" data-act="close">Chiudi</button></div></div>',true)};
+
+/* ---- lettera ---- */
+A.candLettera=d=>{const n=+d.n,id=d.id===''||d.id==null?null:+d.id,r=id==null?null:CAND.dati.D[id],l=CAND.dati.LET[n-1];if(!l)return;
+  CAND.lt={n,id,vi:0};const p=r&&candProf(r);
+  const info=!r?'':p&&p.aggancio?'<div class="cand-prof">La frase su di loro viene dalla ricerca. Controllala: '+(p.fatti||[]).filter(f=>candSafe(f.url)).slice(0,3).map((f,i)=>'<a href="'+esc(f.url)+'" target="_blank" rel="noopener">fonte '+(i+1)+'</a>').join(' · ')+'</div>'
+    :'<div class="cand-hint"><b>Frase su di loro generica.</b> '+(r.no?'Spunto dalle note: '+esc(r.no):'Aggiungi un dettaglio dal loro sito.')+'</div>';
+  modal('<div class="cand-dlg"><h3>Modello '+n+' · '+esc(l.t)+'</h3><p class="small mut">'+(r?'Per: '+esc(r.n)+' · '+esc(r.c):'Versione generica')+'</p>'+(l.h?'<div class="cand-hint">'+esc(l.h)+'</div>':'')+info+
+   '<div class="cand-seg cand-vv" id="cand-vv"><button data-act="candVers" data-v="0" aria-pressed="true">Versione 1 · diretta</button><button data-act="candVers" data-v="1" aria-pressed="false">Versione 2 · personale</button></div>'+
+   (r?'<label class="cand-lab">A<input id="cand-to" type="email" value="'+esc(r.em[0]?r.em[0].e:'')+'" placeholder="Nessuna mail: stampa la lettera"></label>':'')+
+   '<label class="cand-lab">Oggetto<input id="cand-obj"></label><label class="cand-lab">Testo<textarea id="cand-body" rows="14"></textarea></label>'+
+   '<div class="cand-cvb">📎 Allega <b>'+esc(l.cvf)+'</b> <button class="btn" data-candcv="'+n+'">Condividi il CV</button></div>'+
+   '<div class="row cand-btns"><button class="btn pri" data-candcopia="#cand-body">Copia testo</button><button class="btn" data-candcopia="#cand-obj">Copia oggetto</button>'+
+   (r?'<a class="btn" id="cand-mailto" href="#">Apri in Mail</a><button class="btn" data-act="candInviata">Segna come inviata</button>':'')+'<button class="btn" data-act="close">Chiudi</button></div></div>',true);
+  candMetti()};
+function candMetti(){const L=CAND.lt;if(!L)return;const r=L.id==null?null:CAND.dati.D[L.id],c=candComponi(L.n,r,L.vi);
+  const o=$('#cand-obj'),b=$('#cand-body');if(!o||!b)return;o.value=c.o;b.value=c.b;candMailto()}
+function candMailto(){const a=$('#cand-mailto');if(!a)return;
+  a.href='mailto:'+encodeURIComponent(($('#cand-to')||{}).value||'')+'?subject='+encodeURIComponent($('#cand-obj').value)+'&body='+encodeURIComponent($('#cand-body').value)}
+A.candVers=d=>{if(!CAND.lt)return;CAND.lt.vi=+d.v;document.querySelectorAll('#cand-vv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===d.v)));candMetti()};
+A.candInviata=()=>{const L=CAND.lt;if(!L||L.id==null)return;const prev=(CAND.stato[L.id]||{}).n||'';
+  CAND.stato[L.id]=Object.assign({},CAND.stato[L.id],{s:1,n:(prev?prev+'\n':'')+'Mail inviata il '+new Date().toLocaleDateString('it-IT')+' (modello '+L.n+')'});
+  candSalvaStato();closeModal();toast('Segnata come inviata');render()};
+
+/* ---- azioni ---- */
+A.candTab=d=>{CAND.tab=d.t;render()};
+A.candProv=d=>{CAND.f.p=d.p||'';render()};
+A.candImporta=()=>pickFile('application/json,.json',async f=>{
+  try{const o=JSON.parse(await f.text());
+    if(!o||o.tipo!=='archivio-candidature'||!Array.isArray(o.D)||!Array.isArray(o.LET)||o.LET.length!==7)throw new Error('Non è il file delle candidature.');
+    await candScrivi('dati',o);CAND.dati=o;CAND.err=null;candPrepara();if(!CAND.stato)CAND.stato={};
+    toast('Caricati '+o.D.length+' enti, 7 lettere e '+Object.keys(o.CV||{}).length+' curriculum');render()}
+  catch(e){modal('<h3>Non riesco a caricare il file</h3><p>'+esc(e.message)+'</p><div class="row end"><button class="btn pri" data-act="close">Chiudi</button></div>')}});
+
+/* copia e condivisione partono direttamente dal tocco (iPhone lo richiede) */
+function candB64(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+try{document.addEventListener('click',e=>{
+  const t=e.target&&e.target.closest;if(!t)return;
+  const cp=e.target.closest('[data-candcopia]');
+  if(cp){const v=cp.dataset.candcopia,txt=v[0]==='#'?(($(v)||{}).value||''):v;
+    try{navigator.clipboard.writeText(txt).then(()=>toast('Copiato'),()=>toast('Copia non riuscita: seleziona il testo a mano'))}catch(er){toast('Copia non riuscita')}return}
+  const cv=e.target.closest('[data-candcv]');
+  if(cv&&CAND.dati){const l=CAND.dati.LET[+cv.dataset.candcv-1],b=CAND.dati.CV&&CAND.dati.CV[l.n];
+    if(!b){toast('Questo curriculum non è nel file caricato');return}
+    const f=new File([candB64(b)],l.cvf,{type:'application/pdf'});
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:l.cvf}).catch(er=>{if(er&&er.name!=='AbortError')dl(f.name,f)});return}}catch(er){}
+    dl(f.name,f)}})}catch(e){}
+try{document.addEventListener('input',e=>{const id=e.target&&e.target.id;if(!id||id.indexOf('cand-')!==0)return;
+  if(id==='cand-q'){CAND.f.q=e.target.value;const L=$('#cand-list');if(L)L.innerHTML=candListaHTML();return}
+  if(id==='cand-eno'){const k=+e.target.dataset.id;CAND.stato[k]=Object.assign({},CAND.stato[k],{n:e.target.value});candSalvaStato();return}
+  if(id==='cand-to'||id==='cand-obj'||id==='cand-body')candMailto()})}catch(e){}
+try{document.addEventListener('change',e=>{const id=e.target&&e.target.id;if(!id||id.indexOf('cand-')!==0)return;
+  if(id==='cand-pr'){CAND.f.pr=e.target.value;render()}
+  else if(id==='cand-st'){CAND.f.st=e.target.value;render()}
+  else if(id==='cand-mail'){CAND.f.mail=e.target.checked;render()}
+  else if(id==='cand-est'){const k=+e.target.dataset.id;CAND.stato[k]=Object.assign({},CAND.stato[k],{s:+e.target.value});candSalvaStato();
+    const L=$('#cand-list');if(L)L.innerHTML=candListaHTML();const K=document.querySelector('.cand-kpi');if(K)K.outerHTML=candKpi()}})}catch(e){}
+
+/* blocco dell'app: i contenuti decifrati escono dalla memoria */
+const _lockCand=lock;
+lock=function(){CAND.dati=null;CAND.stato={};CAND.provato=false;CAND.lt=null;return _lockCand.apply(this,arguments)};
+
+/* riquadro nella schermata «Nuovo», accanto a Libreria */
+const _vCNewCand=vCNew;
+vCNew=function(){const h=_vCNewCand.apply(this,arguments);
+  const tile='<button class="nq cand-tile" data-act="cgo" data-v="ccand"><span class="ctile-i">'+svgI(FIC.note)+'</span><b>Candidature</b><small>Modelli per candidature lavorative</small></button>';
+  const i=h.indexOf('data-v="clib"');if(i<0)return h+tile;const j=h.indexOf('</button>',i)+9;return h.slice(0,j)+tile+h.slice(j)};
+const _cvCand=compView;
+compView=function(v){return v==='ccand'?vCCand():_cvCand.apply(this,arguments)};
+
 (async function init(){
   try{
     if(!(window.crypto&&crypto.subtle))throw new Error('WebCrypto non disponibile');
