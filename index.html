@@ -1953,6 +1953,33 @@ html[data-eff=dark] .nqs .nq.cam .ctile-i{background:#40261C;color:#E9A98B}
 .cand-cvb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--cream-2);border-radius:14px;padding:10px 12px;font-size:14px}
 .cand-btns{display:flex;flex-wrap:wrap;gap:8px}
 
+/* Modelli di email · usa anche le classi di candidature.css; solo variabili del tema */
+.em,.em-dlg{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.em *{min-width:0}
+.em h1{margin-bottom:6px}
+.em>.small{margin:0 0 12px}
+.em-chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.em-chips::-webkit-scrollbar{display:none}
+.em-chips button{flex:none;border:1px solid var(--sand);background:var(--card);color:var(--ink);border-radius:999px;padding:0 13px;min-height:36px;font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.em-chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#FBF3E2}
+.em-it{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 8px;overflow:hidden}
+.em-nm{display:grid;gap:2px;text-align:left;border:0;background:none;color:var(--ink);font:inherit;padding:12px 14px;cursor:pointer}
+.em-nm b{font:500 16px/1.25 var(--f-d);color:var(--gtx)}
+.em-nm small{font-size:12.5px;color:var(--mut)}
+.em-star{border:0;border-left:1px solid var(--line);background:none;color:var(--terra);font-size:20px;width:48px;cursor:pointer}
+.em-star[aria-pressed=false]{color:var(--sand)}
+.em-azioni{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.em-opt{display:grid;gap:8px}
+.em-campi{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:var(--cream-2);border-radius:16px;padding:10px 12px}
+#em-q{width:100%;box-sizing:border-box;border:1px solid var(--sand);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:10px 14px 10px 40px;min-height:44px;-webkit-appearance:none;appearance:none}
+#em-body{min-height:320px;line-height:1.5;font-size:15px;resize:vertical}
+.em-nota:empty{display:none}
+.em-nota{color:var(--terra-dark)}
+.em-h4{margin:8px 0 0;font:500 16px/1.2 var(--f-d);color:var(--gtx)}
+.em-ins{display:flex;flex-wrap:wrap;gap:5px}
+.em-ins button{border:1px dashed var(--sand);background:var(--cream-2);color:var(--ink);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.em-chk{justify-self:stretch;border-radius:14px;padding:8px 12px;min-height:0;font-weight:500}
+
 </style></head><body>
 <div id="root"></div><div id="modal"></div><div id="print"></div><div id="toast" role="status" aria-live="polite"></div>
 <noscript>Questa applicazione richiede JavaScript.</noscript>
@@ -8955,6 +8982,240 @@ vCNew=function(){const h=_vCNewCand.apply(this,arguments);
   const i=h.indexOf('data-v="clib"');if(i<0)return h+tile;const j=h.indexOf('</button>',i)+9;return h.slice(0,j)+tile+h.slice(j)};
 const _cvCand=compView;
 compView=function(v){return v==='ccand'?vCCand():_cvCand.apply(this,arguments)};
+
+/* ---------- Modelli di email (solo telefono): testi predefiniti ----------
+   Ogni modello ha la versione con il Lei (L) e con il tu (T). Saluto, chiusura, firma e avviso di riservatezza li aggiunge js_email.js.
+   Campi tra doppie graffe: {{dest}} {{paz}} {{data}} {{giorno}} {{ora}} {{luogo}} {{scuola}} {{classe}} {{servizio}} {{motivo}} {{periodo}} {{allegato}} {{oggi}}.
+   paz:1 = riguarda un paziente (promemoria su consenso e dati minimi, avviso di riservatezza in fondo). */
+const EM_GRUPPI=[['medici','Medici di base e pediatri'],['specialisti','Neuropsichiatri, psichiatri e CSM'],['scuola','Scuola e insegnanti'],['colleghi','Logopedisti, terapisti e colleghi'],['servizi','Servizi sociali e consultori'],['amm','Amministrazione'],['pazienti','Pazienti e famiglie']];
+const EM_DEF=[
+/* ---- medici di base e pediatri ---- */
+{id:'med_pres',g:'medici',n:'Presentazione della mia attività',
+ L:{o:'Presentazione · psicologo clinico a {{luogo}}',b:'mi permetto di scriverLe per presentarmi: sono psicologo clinico e psicodiagnosta e ricevo a {{luogo}} e online.\n\nMi occupo di valutazione psicodiagnostica dell’adulto, valutazione cognitiva e neuropsicologica, valutazioni per DSA e ADHD in età evolutiva e sostegno psicologico, anche in inglese, francese e spagnolo.\n\nSe ritiene utile un invio, dopo il primo colloquio e con il consenso della persona Le faccio avere una breve relazione scritta, così da lavorare in raccordo con Lei.\n\nSarei lieto di conoscerLa anche di persona, se Le fa piacere.'},
+ T:{o:'Ciao, sono Simone · psicologo a {{luogo}}',b:'ti scrivo per presentarmi: sono psicologo clinico e psicodiagnosta e ricevo a {{luogo}} e online.\n\nMi occupo di valutazione psicodiagnostica dell’adulto, valutazione cognitiva e neuropsicologica, valutazioni per DSA e ADHD con bambini e ragazzi e sostegno psicologico, anche in inglese, francese e spagnolo.\n\nSe ti capita un paziente per cui pensi possa servire, dopo il primo colloquio e con il suo consenso ti mando una breve relazione, così lavoriamo in raccordo.\n\nSe ti va, prendiamo un caffè per conoscerci.'}},
+{id:'med_agg',g:'medici',n:'Aggiornamento su un paziente in carico',paz:1,
+ L:{o:'Aggiornamento · {{paz}}',b:'Le scrivo, con il consenso della persona interessata, per aggiornarLa sul percorso di {{paz}}, che seguo da {{periodo}}.\n\n[Due o tre righe: andamento, strumenti usati, prossimi passi.]\n\nSe dal Suo punto di vista ci sono elementi utili, sarò felice di confrontarmi con Lei, anche al telefono.'},
+ T:{o:'Aggiornamento su {{paz}}',b:'ti aggiorno, con il consenso dell’interessato, sul percorso di {{paz}}, che seguo da {{periodo}}.\n\n[Due o tre righe: andamento, strumenti usati, prossimi passi.]\n\nSe dal tuo lato hai elementi utili, sentiamoci pure, anche al telefono.'}},
+{id:'med_info',g:'medici',n:'Richiesta di informazioni cliniche',paz:1,
+ L:{o:'Richiesta di informazioni · {{paz}}',b:'sto seguendo {{paz}}, che mi ha autorizzato a contattarLa. Per completare la valutazione Le sarei grato se potesse indicarmi {{motivo}}.\n\nPuò rispondermi a questo indirizzo oppure, se preferisce, telefonarmi: mi bastano poche informazioni essenziali.'},
+ T:{o:'Una domanda su {{paz}}',b:'sto seguendo {{paz}}, che mi ha autorizzato a contattarti. Per completare la valutazione mi sarebbe utile sapere {{motivo}}.\n\nRispondimi pure qui o chiamami quando ti è comodo: mi bastano le informazioni essenziali.'}},
+{id:'med_grazie',g:'medici',n:'Ringraziamento per un invio',paz:1,
+ L:{o:'Grazie per l’invio · {{paz}}',b:'La ringrazio per avermi indirizzato {{paz}}. Abbiamo fissato il primo colloquio per {{data}}.\n\nCon il consenso della persona, al termine della fase di valutazione Le farò avere un breve riscontro scritto.'},
+ T:{o:'Grazie per l’invio di {{paz}}',b:'grazie per avermi mandato {{paz}}: ci vediamo per il primo colloquio il {{data}}.\n\nCon il suo consenso, finita la valutazione ti mando un breve riscontro.'}},
+{id:'med_rel',g:'medici',n:'Invio della relazione',paz:1,
+ L:{o:'Relazione · {{paz}}',b:'come concordato, e con il consenso della persona interessata, Le invio in allegato {{allegato}} relativa a {{paz}}.\n\nIl file è protetto da password, che Le comunico a parte per telefono o messaggio.\n\nResto a disposizione per qualsiasi chiarimento.'},
+ T:{o:'Relazione di {{paz}}',b:'come d’accordo, e con il consenso dell’interessato, ti mando in allegato {{allegato}} di {{paz}}.\n\nIl file è protetto da password: te la scrivo a parte per messaggio.\n\nSe hai domande, chiamami pure.'}},
+/* ---- neuropsichiatri, psichiatri, CSM ---- */
+{id:'spe_invio',g:'specialisti',n:'Invio per una valutazione specialistica',paz:1,
+ L:{o:'Richiesta di valutazione · {{paz}}',b:'Le scrivo per proporLe una valutazione specialistica per {{paz}}, che seguo in un percorso psicologico. Il motivo dell’invio è {{motivo}}.\n\nLa persona (o chi ne ha la responsabilità genitoriale) è informata e ha dato il consenso a questo contatto. Posso inviarLe una breve relazione su quanto emerso finora e restare in raccordo con Lei durante la presa in carico.'},
+ T:{o:'Ti mando {{paz}} per una valutazione',b:'ti scrivo per chiederti una valutazione per {{paz}}, che seguo in un percorso psicologico. Il motivo è {{motivo}}.\n\nL’interessato (o chi ne ha la responsabilità genitoriale) è d’accordo e ha dato il consenso. Se ti serve, ti mando una breve relazione su quello che è emerso finora e restiamo in contatto.'}},
+{id:'spe_conf',g:'specialisti',n:'Richiesta di confronto sul caso',paz:1,
+ L:{o:'Confronto su {{paz}}',b:'Le scrivo per chiederLe un breve confronto su {{paz}}, che seguiamo entrambi. Vorrei condividere alcune osservazioni del percorso psicologico e capire come integrarle con il Suo lavoro.\n\nMi indica un momento comodo per sentirci, anche al telefono, nei prossimi giorni?'},
+ T:{o:'Sentiamoci per {{paz}}?',b:'ti scrivo per chiederti un breve confronto su {{paz}}, che seguiamo tutti e due. Vorrei condividere qualche osservazione del percorso psicologico e capire come incastrarla con il tuo lavoro.\n\nQuando ti è comodo sentirci questa settimana?'}},
+{id:'spe_rest',g:'specialisti',n:'Restituzione dopo una valutazione',paz:1,
+ L:{o:'Esiti della valutazione · {{paz}}',b:'con il consenso della persona, Le invio la restituzione della valutazione psicodiagnostica di {{paz}}: trova in allegato {{allegato}}.\n\nIn sintesi: [due o tre righe sugli esiti principali e sulle indicazioni].\n\nSono disponibile a discuterne e a coordinare con Lei i prossimi passi.'},
+ T:{o:'Esiti della valutazione di {{paz}}',b:'con il consenso dell’interessato ti mando la restituzione della valutazione di {{paz}}: trovi {{allegato}} in allegato.\n\nIn breve: [due o tre righe sugli esiti principali e sulle indicazioni].\n\nSe vuoi ne parliamo e decidiamo insieme come andare avanti.'}},
+{id:'spe_farm',g:'specialisti',n:'Richiesta di valutazione farmacologica',paz:1,
+ L:{o:'Richiesta di valutazione psichiatrica · {{paz}}',b:'seguo {{paz}} in un percorso psicologico e ritengo utile una valutazione psichiatrica per un’eventuale terapia farmacologica, perché {{motivo}}.\n\nLa persona è informata e d’accordo. Le invio, se lo desidera, una breve relazione e resto disponibile a lavorare in parallelo con Lei.'},
+ T:{o:'Valutazione farmacologica per {{paz}}',b:'seguo {{paz}} in un percorso psicologico e penso che sarebbe utile una tua valutazione per un’eventuale terapia farmacologica, perché {{motivo}}.\n\nL’interessato è d’accordo. Se vuoi ti mando una breve relazione e andiamo avanti in parallelo.'}},
+/* ---- scuola ---- */
+{id:'scu_oss',g:'scuola',n:'Richiesta di osservazione o questionario',paz:1,
+ L:{o:'Questionario per l’alunno/a {{paz}} · classe {{classe}}',b:'sto svolgendo, su richiesta della famiglia e con il suo consenso scritto, una valutazione per l’alunno/a {{paz}} della classe {{classe}}.\n\nLe chiederei, se possibile, di compilare il questionario in allegato ({{allegato}}) e di aggiungere qualche osservazione su attenzione, apprendimenti e relazioni in classe. Bastano una ventina di minuti; può restituirmelo entro il {{data}}, anche tramite la famiglia.\n\nLa ringrazio molto per la collaborazione.'},
+ T:{o:'Questionario per {{paz}} ({{classe}})',b:'sto facendo, su richiesta della famiglia e con il suo consenso scritto, una valutazione per {{paz}} della {{classe}}.\n\nTi chiederei di compilare il questionario in allegato ({{allegato}}) e di aggiungere due righe su attenzione, apprendimenti e relazioni in classe. Ci vogliono una ventina di minuti; se riesci, rimandamelo entro il {{data}}, anche tramite la famiglia.\n\nGrazie davvero.'}},
+{id:'scu_rest',g:'scuola',n:'Restituzione per DSA o ADHD',paz:1,
+ L:{o:'Esiti della valutazione · {{paz}} · classe {{classe}}',b:'con il consenso dei genitori, Le trasmetto gli esiti della valutazione dell’alunno/a {{paz}} (classe {{classe}}). In allegato trova {{allegato}}.\n\nPer la didattica in classe suggerirei in particolare: [due o tre indicazioni pratiche: strumenti compensativi, misure dispensative, tempi].\n\nSono disponibile a contribuire alla stesura del PDP o a un incontro con il team docenti.'},
+ T:{o:'Esiti della valutazione di {{paz}}',b:'con il consenso dei genitori ti mando gli esiti della valutazione di {{paz}} ({{classe}}): trovi {{allegato}} in allegato.\n\nIn classe gli/le sarebbero utili soprattutto: [due o tre indicazioni pratiche: strumenti compensativi, misure dispensative, tempi].\n\nSe serve, ci sono per il PDP o per un incontro con il team.'}},
+{id:'scu_inc',g:'scuola',n:'Proposta di incontro con il consiglio di classe o il GLO',paz:1,
+ L:{o:'Proposta di incontro · {{paz}} · {{scuola}}',b:'Le scrivo per proporre un incontro con il consiglio di classe (o il GLO) per condividere il percorso di {{paz}}. La famiglia è d’accordo e mi ha chiesto di partecipare.\n\nPotrei essere presente il {{data}} oppure in un’altra data a Voi comoda, anche online.'},
+ T:{o:'Incontro per {{paz}}',b:'ti scrivo per proporti un incontro con il consiglio di classe (o il GLO) per parlare del percorso di {{paz}}. La famiglia è d’accordo e mi ha chiesto di esserci.\n\nIo potrei il {{data}}, ma mi adatto volentieri, anche online.'}},
+/* ---- logopedisti, terapisti, colleghi ---- */
+{id:'col_invio',g:'colleghi',n:'Invio di un paziente',paz:1,
+ L:{o:'Invio · {{paz}}',b:'Le scrivo per indirizzarLe {{paz}}, per {{motivo}}. Ho pensato a Lei per la Sua esperienza in questo ambito.\n\nLa persona è d’accordo e La contatterà nei prossimi giorni. Con il suo consenso posso inviarLe una breve sintesi di quanto emerso finora.'},
+ T:{o:'Ti mando {{paz}}',b:'ti scrivo per mandarti {{paz}}, per {{motivo}}: ho pensato a te perché è proprio il tuo campo.\n\nÈ d’accordo e ti contatterà nei prossimi giorni. Con il suo consenso ti giro una breve sintesi di quello che è emerso finora.'}},
+{id:'col_cond',g:'colleghi',n:'Proposta di presa in carico condivisa',paz:1,
+ L:{o:'Presa in carico condivisa · {{paz}}',b:'seguo {{paz}} per un percorso psicologico e mi sembra che un lavoro in parallelo con Lei potrebbe essere utile, in particolare per {{motivo}}.\n\nLe proporrei un breve confronto iniziale e poi un aggiornamento ogni {{periodo}}, così da mantenere obiettivi coerenti. La famiglia (o la persona) è d’accordo.'},
+ T:{o:'Lavoriamo insieme su {{paz}}?',b:'seguo {{paz}} per un percorso psicologico e penso che lavorare in parallelo con te potrebbe aiutare, soprattutto per {{motivo}}.\n\nTi proporrei di sentirci all’inizio e poi aggiornarci ogni {{periodo}}, così teniamo gli obiettivi allineati. La famiglia (o la persona) è d’accordo.'}},
+{id:'col_sup',g:'colleghi',n:'Richiesta di supervisione o intervisione',
+ L:{o:'Richiesta di supervisione',b:'Le scrivo per chiederLe la disponibilità per una supervisione su {{motivo}}. Porterei il caso in forma anonima.\n\nMi farebbe sapere modalità, tempi ed eventuale compenso? Mi adatto volentieri ai Suoi orari, anche online.'},
+ T:{o:'Supervisione?',b:'ti scrivo per chiederti se hai spazio per una supervisione su {{motivo}}. Porterei il caso in forma anonima.\n\nMi dici come lavori, tempi ed eventuale compenso? Mi adatto ai tuoi orari, anche online.'}},
+/* ---- servizi sociali e consultori ---- */
+{id:'ser_racc',g:'servizi',n:'Raccordo su un caso',paz:1,
+ L:{o:'Raccordo · {{paz}} · {{servizio}}',b:'Le scrivo per mettermi in raccordo con il Vostro servizio su {{paz}}, che seguo per un percorso psicologico. La persona (o la famiglia) è informata e ha dato il consenso.\n\nSarebbe utile un breve confronto per condividere le informazioni essenziali e coordinare gli interventi. Mi indica un momento comodo?'},
+ T:{o:'Raccordo su {{paz}}',b:'ti scrivo per raccordarci su {{paz}}, che seguo per un percorso psicologico. La persona (o la famiglia) è informata e d’accordo.\n\nCi sentiamo per condividere l’essenziale e coordinarci? Dimmi tu quando ti è comodo.'}},
+{id:'ser_agg',g:'servizi',n:'Aggiornamento al servizio',paz:1,
+ L:{o:'Aggiornamento · {{paz}}',b:'come concordato, Le invio un aggiornamento sul percorso di {{paz}} relativo a {{periodo}}.\n\n[Due o tre righe: frequenza agli incontri, andamento, eventuali criticità e proposte.]\n\nResto a disposizione per un confronto.'},
+ T:{o:'Aggiornamento su {{paz}}',b:'come d’accordo, ti aggiorno sul percorso di {{paz}} per {{periodo}}.\n\n[Due o tre righe: frequenza agli incontri, andamento, eventuali criticità e proposte.]\n\nSe vuoi ne parliamo.'}},
+/* ---- amministrazione ---- */
+{id:'amm_comm',g:'amm',n:'Commercialista · documenti del periodo',
+ L:{o:'Documenti di {{periodo}}',b:'Le invio in allegato {{allegato}} relativi a {{periodo}}.\n\nMi fa sapere se manca qualcosa o se Le serve altro per le prossime scadenze?'},
+ T:{o:'Documenti di {{periodo}}',b:'ti mando in allegato {{allegato}} di {{periodo}}.\n\nDimmi se manca qualcosa o se ti serve altro per le prossime scadenze.'}},
+{id:'amm_enpap',g:'amm',n:'ENPAP · richiesta di informazioni',
+ L:{o:'Richiesta di informazioni · matricola [numero]',b:'sono iscritto all’ENPAP e vorrei un chiarimento su {{motivo}}.\n\nVi ringrazio fin d’ora per la risposta.'},
+ T:{o:'Richiesta di informazioni',b:'sono iscritto all’ENPAP e avrei bisogno di un chiarimento su {{motivo}}.\n\nGrazie mille.'}},
+{id:'amm_ordine',g:'amm',n:'Ordine degli Psicologi · richiesta',
+ L:{o:'Richiesta · iscritto n. 14312-A',b:'sono iscritto all’Albo dell’Ordine degli Psicologi della Regione Siciliana con il n. 14312-A e vorrei chiedere {{motivo}}.\n\nResto a disposizione per eventuali informazioni necessarie.'},
+ T:{o:'Richiesta · iscritto n. 14312-A',b:'sono iscritto all’Albo con il n. 14312-A e vorrei chiedere {{motivo}}.\n\nGrazie per l’aiuto.'}},
+/* ---- pazienti e famiglie ---- */
+{id:'paz_conf',g:'pazienti',n:'Conferma di appuntamento',
+ L:{o:'Conferma appuntamento del {{data}}',b:'confermo il nostro appuntamento di {{giorno}} {{data}} alle {{ora}} a {{luogo}}.\n\nSe non riesce a venire, La prego di avvisarmi almeno 24 ore prima.'},
+ T:{o:'Ci vediamo {{giorno}} {{data}}',b:'ti confermo l’appuntamento di {{giorno}} {{data}} alle {{ora}} a {{luogo}}.\n\nSe non riesci a venire, avvisami almeno 24 ore prima.'}},
+{id:'paz_prom',g:'pazienti',n:'Promemoria',
+ L:{o:'Promemoria del {{data}}',b:'Le ricordo il nostro appuntamento di {{giorno}} {{data}} alle {{ora}} a {{luogo}}.'},
+ T:{o:'Promemoria per {{giorno}}',b:'ti ricordo che ci vediamo {{giorno}} {{data}} alle {{ora}} a {{luogo}}.'}},
+{id:'paz_spos',g:'pazienti',n:'Spostamento dell’appuntamento',
+ L:{o:'Spostamento dell’appuntamento del {{data}}',b:'purtroppo devo spostare il nostro appuntamento di {{giorno}} {{data}} alle {{ora}}. Mi indica quali giorni e orari Le sarebbero comodi nei prossimi giorni?\n\nMi scuso per il disagio.'},
+ T:{o:'Spostiamo l’appuntamento del {{data}}?',b:'purtroppo devo spostare il nostro appuntamento di {{giorno}} {{data}} alle {{ora}}. Mi dici quali giorni e orari ti andrebbero bene nei prossimi giorni?\n\nScusami per il cambio.'}},
+{id:'paz_cons',g:'pazienti',n:'Invio di informativa e consensi',
+ L:{o:'Documenti da leggere e firmare',b:'in allegato trova l’informativa sul trattamento dei dati e i moduli di consenso. La prego di leggerli con calma e di portarli firmati al nostro incontro del {{data}}.\n\nPer qualsiasi dubbio sono a disposizione.'},
+ T:{o:'Documenti da leggere e firmare',b:'in allegato trovi l’informativa sulla privacy e i moduli di consenso. Leggili con calma e portameli firmati quando ci vediamo il {{data}}.\n\nSe hai dubbi, scrivimi pure.'}},
+{id:'paz_doc',g:'pazienti',n:'Invio di un documento',paz:1,
+ L:{o:'Documento richiesto',b:'in allegato trova {{allegato}} che mi aveva richiesto. Il file è protetto da password, che Le comunico a parte.\n\nResto a disposizione per qualsiasi chiarimento.'},
+ T:{o:'Il documento che mi avevi chiesto',b:'in allegato trovi {{allegato}} che mi avevi chiesto. Il file è protetto da password: te la mando a parte.\n\nSe hai domande, scrivimi.'}},
+];
+
+/* ---------- Modelli di email (solo telefono) ----------
+   Testi predefiniti in js_email_modelli.js. Lo aggiunge SOLO sorgenti/web/build_web.py: l'app del Mac non cambia.
+   Le modifiche ai modelli, i modelli nuovi, i preferiti e la firma restano cifrati con la chiave dell'archivio
+   in un database a parte («archivio-email»). L'app non invia nulla: copia il testo o apre una bozza in Mail. */
+COMP_V.push('cmail');
+const EM={u:null,carico:null,g:'',q:'',c:null};
+const EM_FIRMA='Dott. Simone Cascone\nPsicologo clinico · Albo Psicologi Sicilia n. 14312-A\nTel. 366 340 8040 · infopsi@simonecascone.it\nsimonecascone.it';
+const EM_CAMPI={dest:['Destinatario','Dott.ssa Rossi'],paz:['Paziente (codice o iniziali)','PZ-0012 oppure M.R.'],data:['Data','12 gennaio'],giorno:['Giorno','lunedì'],ora:['Ora','17:30'],
+  luogo:['Luogo','Ragusa'],scuola:['Scuola','I.C. «…»'],classe:['Classe','3ª B'],servizio:['Servizio','Servizio sociale del Comune'],motivo:['Motivo (in breve)',''],periodo:['Periodo','settembre'],allegato:['Allegato','la relazione'],oggi:['Oggi','']};
+const EM_DEST_TU=['Nome','Maria'];
+
+/* ---- database proprio, cifrato ---- */
+let _emDb=null;
+function emOpen(){return _emDb||(_emDb=new Promise((res,rej)=>{const r=indexedDB.open('archivio-email',1);
+  r.onupgradeneeded=()=>{r.result.createObjectStore('kv')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+async function emTx(mode,fn){const d=await emOpen();return new Promise((res,rej)=>{const t=d.transaction('kv',mode),rq=fn(t.objectStore('kv'));
+  t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('Operazione annullata'))})}
+async function emCarica(){if(EM.u)return;if(EM.carico)return EM.carico;
+  EM.carico=(async()=>{try{const p=await emTx('readonly',o=>o.get('u'));EM.u=p?await decJ(S.key,p):null}catch(e){EM.err=e.message}
+    EM.u=Object.assign({mod:{},custom:[],pref:[],firma:EM_FIRMA,luogo:'Ragusa',reg:'L',tono:'f'},EM.u||{});EM.carico=null})();return EM.carico}
+let _emT=null;
+function emSalva(){clearTimeout(_emT);_emT=setTimeout(async()=>{try{const p=await encJ(S.key,EM.u);await emTx('readwrite',o=>o.put(p,'u'))}catch(e){toast('Errore: '+e.message)}},300)}
+
+/* ---- modelli: predefiniti con le modifiche, più quelli nuovi ---- */
+function emTutti(){const u=EM.u;return EM_DEF.map(t=>{const m=u.mod[t.id];return m?Object.assign({},t,m,{mod:1}):t}).concat(u.custom)}
+const emTrova=id=>emTutti().find(t=>t.id===id);
+const emGruppo=g=>(EM_GRUPPI.find(x=>x[0]===g)||[g,'I miei modelli'])[1];
+function emCampiUsati(s){const o=[];String(s).replace(/\{\{(\w+)\}\}/g,(m,k)=>{if(!o.includes(k)&&k!=='firma'&&k!=='oggi')o.push(k)});return o}
+const EM_ORD=['dest','paz','scuola','classe','servizio','giorno','data','ora','luogo','periodo','motivo','allegato'];
+
+/* ---- composizione ---- */
+function emSaluto(reg,tono,paz){if(reg==='T')return paz?'Ciao {{dest}},':'Ciao {{dest}},';return tono==='c'?'Buongiorno {{dest}},':'Gentile {{dest}},'}
+function emChiusura(reg,tono,g){if(reg==='T')return g==='pazienti'?'A presto,':'Un caro saluto,';return tono==='c'?'Un cordiale saluto, e grazie,':'Cordiali saluti,'}
+function emRis(reg){return reg==='T'?'Messaggio riservato, coperto dal segreto professionale: se l’hai ricevuto per errore, cancellalo e avvisami.':'Messaggio riservato, coperto dal segreto professionale: se lo ha ricevuto per errore, La prego di cancellarlo e di avvisarmi.'}
+function emTesto(t,reg,tono){const v=t[reg]||t.L;
+  return {o:v.o,b:emSaluto(reg,tono,t.paz)+'\n\n'+v.b+'\n\n'+emChiusura(reg,tono,t.g)+'\n{{firma}}'+(t.paz?'\n\n'+emRis(reg):'')}}
+function emRiempi(s,val){return s.replace(/\{\{(\w+)\}\}/g,(m,k)=>k==='firma'?EM.u.firma:k==='oggi'?new Date().toLocaleDateString('it-IT'):(val[k]&&val[k].trim())?val[k].trim():'['+(k==='dest'?'destinatario':(EM_CAMPI[k]||[k])[0].toLowerCase())+']')}
+
+/* ---- schermata ---- */
+function vCMail(){
+  if(!EM.u){setTimeout(()=>emCarica().then(()=>{if(S.view==="cmail")render()}),0);return '<h1>Modelli di email</h1><p class="small mut">Apro i modelli…</p>'}
+  const pref=EM.u.pref,T=emTutti(),grp=EM_GRUPPI.map(g=>g[0]).concat(EM.u.custom.some(t=>!EM_GRUPPI.some(g=>g[0]===t.g))?['miei']:[]);
+  return '<div class="em"><h1>Modelli di email</h1><p class="small mut">L’app non invia nulla: compili, copi il testo o apri una bozza in Mail. Le tue modifiche restano cifrate su questo telefono.</p>'+
+   '<div class="cand-qw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="em-q" type="search" autocomplete="off" placeholder="Cerca un modello…" value="'+esc(EM.q)+'"></div>'+
+   '<div class="em-chips"><button data-act="emG" data-g="" aria-pressed="'+(!EM.g)+'">Tutti</button><button data-act="emG" data-g="pref" aria-pressed="'+(EM.g==='pref')+'">★ Preferiti</button>'+
+     grp.map(g=>'<button data-act="emG" data-g="'+g+'" aria-pressed="'+(EM.g===g)+'">'+esc(g==='miei'?'I miei modelli':emGruppo(g))+'</button>').join('')+'</div>'+
+   '<div id="em-list">'+emListaHTML()+'</div>'+
+   '<div class="em-azioni"><button class="btn pri" data-act="emNuovo">+ Nuovo modello</button><button class="btn" data-act="emImp">Firma e luogo</button></div></div>'}
+function emListaHTML(){const T=emTutti(),pref=EM.u.pref,q=EM.q.toLowerCase();
+  let L=T.filter(t=>(!EM.g||(EM.g==='pref'?pref.includes(t.id):EM.g==='miei'?!EM_GRUPPI.some(g=>g[0]===t.g):t.g===EM.g))&&(!q||(t.n+' '+emGruppo(t.g)+' '+(t.L&&t.L.b||'')).toLowerCase().includes(q)));
+  if(!L.length)return '<p class="small mut cand-nulla">Nessun modello.</p>';
+  L.sort((a,b)=>(pref.includes(b.id)-pref.includes(a.id)));
+  const G=[];L.forEach(t=>{const k=pref.includes(t.id)&&EM.g!=='pref'?'★ Preferiti':emGruppo(t.g);let x=G.find(z=>z[0]===k);if(!x)G.push(x=[k,[]]);x[1].push(t)});
+  return G.map(g=>'<h3 class="cand-grp">'+esc(g[0])+'</h3>'+g[1].map(t=>'<div class="em-it"><button class="em-nm" data-act="emApri" data-id="'+esc(t.id)+'"><b>'+esc(t.n)+'</b><small>'+(t.paz?'Riguarda un paziente · ':'')+(t.T?'Lei e tu':'solo Lei')+(t.mod?' · modificato':'')+(t.custom?' · tuo':'')+'</small></button>'+
+    '<button class="em-star" data-act="emPref" data-id="'+esc(t.id)+'" aria-pressed="'+pref.includes(t.id)+'" aria-label="Preferito">'+(pref.includes(t.id)?'★':'☆')+'</button></div>').join('')).join('')}
+
+/* ---- compilazione ---- */
+A.emApri=d=>{const t=emTrova(d.id);if(!t)return;const reg=t[EM.u.reg]?EM.u.reg:'L';EM.c={id:t.id,reg,tono:EM.u.tono,val:Object.assign({luogo:EM.u.luogo},(EM.c&&EM.c.val)||{}),toccato:false};
+  emDialogo()};
+function emDialogo(){const c=EM.c,t=emTrova(c.id),v=emTesto(t,c.reg,c.tono),campi=emCampiUsati(v.o+' '+v.b).sort((a,b)=>(EM_ORD.indexOf(a)+99)%99-(EM_ORD.indexOf(b)+99)%99);
+  const fld=k=>{const def=k==='dest'&&c.reg==='T'?EM_DEST_TU:EM_CAMPI[k]||[k,''];
+    return '<label class="cand-lab">'+esc(def[0])+'<input class="em-campo" data-k="'+k+'" value="'+esc(c.val[k]||'')+'" placeholder="'+esc(def[1])+'"'+(k==='paz'?' autocapitalize="characters"':'')+'></label>'};
+  modal('<div class="cand-dlg em-dlg"><h3>'+esc(t.n)+'</h3><p class="small mut">'+esc(emGruppo(t.g))+'</p>'+
+   (t.paz?'<div class="cand-hint"><b>Prima di inviare:</b> serve il consenso della persona (o dei genitori) a condividere informazioni; scrivi il codice o le iniziali, non nome e cognome; metti i dettagli clinici solo nell’allegato protetto da password.</div>':'')+
+   '<div class="em-opt"><div class="cand-seg" role="group" aria-label="Registro">'+(t.T?[['L','Lei'],['T','tu']]:[['L','Lei']]).map(x=>'<button data-act="emReg" data-r="'+x[0]+'" aria-pressed="'+(c.reg===x[0])+'">'+x[1]+'</button>').join('')+'</div>'+
+   (c.reg==='L'?'<div class="cand-seg" role="group" aria-label="Tono"><button data-act="emTono" data-t="f" aria-pressed="'+(c.tono==='f')+'">Formale</button><button data-act="emTono" data-t="c" aria-pressed="'+(c.tono==='c')+'">Cordiale</button></div>':'')+'</div>'+
+   '<div class="em-campi">'+campi.map(fld).join('')+'</div>'+
+   '<label class="cand-lab">A (indirizzo email)<input id="em-to" type="email" inputmode="email" autocapitalize="off" value="'+esc(c.to||'')+'"></label>'+
+   '<label class="cand-lab">Oggetto<input id="em-obj"></label><label class="cand-lab">Testo<textarea id="em-body" rows="14"></textarea></label>'+
+   '<p class="small mut em-nota" id="em-nota"></p>'+
+   '<div class="cand-btns"><button class="btn pri" data-candcopia="#em-body">Copia testo</button><button class="btn" data-candcopia="#em-obj">Copia oggetto</button><a class="btn" id="em-mailto" href="#">Apri in Mail</a>'+
+   '<button class="btn" data-act="emModifica" data-id="'+esc(t.id)+'">Modifica il modello</button><button class="btn" data-act="close">Chiudi</button></div></div>',true);
+  emAggiorna(true)}
+function emAggiorna(forza){const c=EM.c;if(!c)return;const t=emTrova(c.id),v=emTesto(t,c.reg,c.tono);
+  const o=$('#em-obj'),b=$('#em-body');if(!o||!b)return;
+  if(forza||!c.toccato){o.value=emRiempi(v.o,c.val);b.value=emRiempi(v.b,c.val)}
+  const n=$('#em-nota');if(n)n.textContent=c.toccato?'Hai modificato il testo a mano: i campi qui sopra non lo cambiano più. Cambia registro o tono per ripartire dal modello.':'';
+  emMailto()}
+function emMailto(){const a=$('#em-mailto');if(!a)return;a.href='mailto:'+encodeURIComponent(($('#em-to')||{}).value||'')+'?subject='+encodeURIComponent($('#em-obj').value)+'&body='+encodeURIComponent($('#em-body').value)}
+A.emReg=d=>{EM.c.reg=d.r;EM.u.reg=d.r;emSalva();EM.c.toccato=false;emSalvaCampi();emDialogo()};
+A.emTono=d=>{EM.c.tono=d.t;EM.u.tono=d.t;emSalva();EM.c.toccato=false;emSalvaCampi();emDialogo()};
+function emSalvaCampi(){document.querySelectorAll('.em-campo').forEach(i=>{EM.c.val[i.dataset.k]=i.value});const to=$('#em-to');if(to)EM.c.to=to.value}
+
+/* ---- modifica, nuovo, duplica, ripristina ---- */
+const EM_INS=['dest','paz','data','giorno','ora','luogo','scuola','classe','servizio','motivo','periodo','allegato','oggi'];
+function emEditor(t,nuovo){
+  const gr=EM_GRUPPI.map(g=>'<option value="'+g[0]+'"'+(t.g===g[0]?' selected':'')+'>'+esc(g[1])+'</option>').join('');
+  const chips='<div class="em-ins" aria-label="Inserisci un campo">'+EM_INS.map(k=>'<button type="button" data-emins="'+k+'">'+esc(k==='dest'?'destinatario':(EM_CAMPI[k]||[k])[0].replace(/ \(.*\)/,'').toLowerCase())+'</button>').join('')+'</div>';
+  modal('<div class="cand-dlg em-dlg"><h3>'+(nuovo?'Nuovo modello':'Modifica il modello')+'</h3>'+
+   '<p class="small mut">Saluto, chiusura e firma si aggiungono da soli. Tocca un campo qui sotto per inserirlo nel testo nel punto in cui ti trovi.</p>'+
+   '<label class="cand-lab">Nome<input id="ee-n" value="'+esc(t.n||'')+'"></label>'+
+   '<label class="cand-lab">Gruppo<select id="ee-g">'+gr+'</select></label>'+
+   '<label class="cand-chk em-chk"><input type="checkbox" id="ee-paz"'+(t.paz?' checked':'')+'><span>Riguarda un paziente (promemoria e avviso di riservatezza)</span></label>'+
+   '<h4 class="em-h4">Con il Lei</h4><label class="cand-lab">Oggetto<input id="ee-lo" class="em-ed" value="'+esc(t.L?t.L.o:'')+'"></label><label class="cand-lab">Testo<textarea id="ee-lb" class="em-ed" rows="8">'+esc(t.L?t.L.b:'')+'</textarea></label>'+chips+
+   '<h4 class="em-h4">Con il tu <span class="small mut">(facoltativo)</span></h4><label class="cand-lab">Oggetto<input id="ee-to" class="em-ed" value="'+esc(t.T?t.T.o:'')+'"></label><label class="cand-lab">Testo<textarea id="ee-tb" class="em-ed" rows="8">'+esc(t.T?t.T.b:'')+'</textarea></label>'+chips+
+   '<div class="err" id="ee-err"></div><div class="cand-btns"><button class="btn pri" data-act="emSalvaMod" data-id="'+esc(t.id||'')+'" data-nuovo="'+(nuovo?1:'')+'">Salva</button>'+
+   (!nuovo?'<button class="btn" data-act="emDuplica" data-id="'+esc(t.id)+'">Duplica</button>':'')+
+   (!nuovo&&t.mod?'<button class="btn" data-act="emRipristina" data-id="'+esc(t.id)+'">Ripristina l’originale</button>':'')+
+   (!nuovo&&t.custom?'<button class="btn danger" data-act="emElimina" data-id="'+esc(t.id)+'">Elimina</button>':'')+
+   '<button class="btn" data-act="close">Annulla</button></div></div>',true)}
+A.emModifica=d=>{const t=emTrova(d.id);if(t)emEditor(t,false)};
+A.emNuovo=()=>emEditor({g:EM.g&&EM_GRUPPI.some(x=>x[0]===EM.g)?EM.g:'medici',L:{o:'',b:''}},true);
+A.emDuplica=d=>{const t=emTrova(d.id);if(!t)return;const c=JSON.parse(JSON.stringify({g:t.g,n:t.n+' (copia)',paz:t.paz,L:t.L,T:t.T}));c.id='u'+Date.now().toString(36);c.custom=1;
+  EM.u.custom.push(c);emSalva();toast('Modello duplicato');emEditor(c,false)};
+A.emRipristina=d=>{delete EM.u.mod[d.id];emSalva();closeModal();toast('Modello originale ripristinato');render()};
+A.emElimina=d=>{EM.u.custom=EM.u.custom.filter(t=>t.id!==d.id);EM.u.pref=EM.u.pref.filter(x=>x!==d.id);emSalva();closeModal();toast('Modello eliminato');render()};
+A.emSalvaMod=d=>{const g=id=>($('#'+id)||{}).value||'',err=$('#ee-err');
+  const o={n:g('ee-n').trim(),g:g('ee-g'),paz:$('#ee-paz').checked?1:0,L:{o:g('ee-lo').trim(),b:g('ee-lb').trim()}};
+  const to=g('ee-to').trim(),tb=g('ee-tb').trim();o.T=(to||tb)?{o:to||o.L.o,b:tb||o.L.b}:null;
+  if(!o.n||!o.L.o||!o.L.b){err.textContent='Servono almeno nome, oggetto e testo con il Lei.';return}
+  if(d.nuovo){o.id='u'+Date.now().toString(36);o.custom=1;EM.u.custom.push(o)}
+  else{const c=EM.u.custom.find(t=>t.id===d.id);if(c)Object.assign(c,o);else EM.u.mod[d.id]=o}
+  emSalva();closeModal();toast('Modello salvato');render()};
+A.emPref=d=>{const p=EM.u.pref,i=p.indexOf(d.id);if(i<0)p.push(d.id);else p.splice(i,1);emSalva();const L=$('#em-list');if(L)L.innerHTML=emListaHTML()};
+A.emG=d=>{EM.g=d.g||'';render()};
+A.emImp=()=>modal('<div class="cand-dlg em-dlg"><h3>Firma e luogo</h3><label class="cand-lab">Firma (in fondo a ogni email)<textarea id="ei-f" rows="5">'+esc(EM.u.firma)+'</textarea></label>'+
+  '<label class="cand-lab">Luogo predefinito (studio)<input id="ei-l" value="'+esc(EM.u.luogo)+'"></label><div class="cand-btns"><button class="btn pri" data-act="emImpSalva">Salva</button><button class="btn" data-act="close">Annulla</button></div></div>');
+A.emImpSalva=()=>{EM.u.firma=$('#ei-f').value.trim()||EM_FIRMA;EM.u.luogo=$('#ei-l').value.trim();emSalva();closeModal();toast('Salvato')};
+
+/* ---- eventi dei campi ---- */
+try{document.addEventListener('input',e=>{const el=e.target;if(!el)return;
+  if(el.id==='em-q'){EM.q=el.value;const L=$('#em-list');if(L)L.innerHTML=emListaHTML();return}
+  if(el.classList&&el.classList.contains('em-campo')&&EM.c){EM.c.val[el.dataset.k]=el.value;emAggiorna(false);return}
+  if(el.id==='em-body'||el.id==='em-obj'){if(EM.c){EM.c.toccato=true;const n=$('#em-nota');if(n)n.textContent='Hai modificato il testo a mano: i campi qui sopra non lo cambiano più. Cambia registro o tono per ripartire dal modello.'}emMailto();return}
+  if(el.id==='em-to'){if(EM.c)EM.c.to=el.value;emMailto()}})}catch(e){}
+let _emUlt=null;
+try{document.addEventListener('focusin',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('em-ed'))_emUlt=e.target})}catch(e){}
+try{document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-emins]');if(!b)return;e.preventDefault();
+  let f=_emUlt;const box=b.closest('.em-ins');if(!f||!document.body.contains(f)){const prev=box&&box.previousElementSibling;f=prev&&prev.querySelector('textarea')}
+  if(!f)return;const ins='{{'+b.dataset.emins+'}}',s=f.selectionStart!=null?f.selectionStart:f.value.length,en=f.selectionEnd!=null?f.selectionEnd:s;
+  f.value=f.value.slice(0,s)+ins+f.value.slice(en);f.focus();try{f.setSelectionRange(s+ins.length,s+ins.length)}catch(er){}})}catch(e){}
+
+/* blocco: i contenuti decifrati escono dalla memoria */
+const _lockEm=lock;
+lock=function(){EM.u=null;EM.c=null;EM.carico=null;return _lockEm.apply(this,arguments)};
+
+/* riquadro nella schermata «Nuovo» */
+const _vCNewEm=vCNew;
+vCNew=function(){const h=_vCNewEm.apply(this,arguments);
+  const tile='<button class="nq em-tile" data-act="cgo" data-v="cmail"><span class="ctile-i">'+svgI('M3 6h18v12H3zM3 7l9 6 9-6')+'</span><b>Email</b><small>Modelli per colleghi, scuola e pazienti</small></button>';
+  const i=h.indexOf('data-v="ccand"'),k=i<0?h.indexOf('data-v="clib"'):i;if(k<0)return h+tile;const j=h.indexOf('</button>',k)+9;return h.slice(0,j)+tile+h.slice(j)};
+const _cvEm=compView;
+compView=function(v){return v==='cmail'?vCMail():_cvEm.apply(this,arguments)};
 
 (async function init(){
   try{
