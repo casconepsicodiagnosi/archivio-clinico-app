@@ -1879,55 +1879,79 @@ html[data-eff=dark] .nqs .nq.cam .ctile-i{background:#40261C;color:#E9A98B}
 
 
 /* Modelli per candidature lavorative · solo variabili del tema, così chiaro e scuro vengono da soli */
-.cand h1{margin-bottom:12px}
-.cand-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
-.cand-kpi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 10px}
+.cand,.cand-dlg{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.cand *,.cand-dlg *{min-width:0}
+.cand{overflow-x:clip}
+.cand h1{margin-bottom:14px}
+
+/* numeri in alto: una sola striscia */
+.cand-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 16px;overflow:hidden}
+.cand-kpi div{padding:10px 6px 9px;text-align:center;border-left:1px solid var(--line)}
+.cand-kpi div:first-child{border-left:0}
 .cand-kpi b{display:block;font:400 24px/1.1 var(--f-d);color:var(--gtx)}
-.cand-kpi span{font-size:12px;color:var(--mut)}
+.cand-kpi span{display:block;font-size:12px;color:var(--mut);white-space:nowrap}
 .cand-kpi .a b{color:var(--terra)}
-.cand-tabs{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
-.cand-tabs button{border:1px solid var(--sand);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-size:15px;font-weight:600;min-height:44px;cursor:pointer}
-.cand-tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#FBF3E2}
-.cand-fil{display:grid;gap:8px;margin:0 0 10px}
-.cand-seg{display:flex;border:1px solid var(--sand);border-radius:999px;overflow:hidden;background:var(--card)}
-.cand-seg button{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;padding:0 6px;min-height:42px;cursor:pointer}
-.cand-seg button[aria-pressed=true]{background:var(--pri2);color:var(--gtx);font-weight:700}
-#cand-q,.cand-sel select{width:100%;box-sizing:border-box;border:1px solid var(--sand);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:10px 14px;min-height:44px}
-.cand-sel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cand-chk{display:flex;align-items:center;gap:8px;font-size:15px;min-height:40px}
-.cand-chk input{width:20px;height:20px;accent-color:var(--green-soft)}
-.cand-grp{margin:18px 0 8px;font:600 13px/1.2 var(--f-b,inherit);letter-spacing:.14em;text-transform:uppercase;color:var(--terra-dark)}
-.cand-it{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sand);border-radius:18px;padding:12px 14px;margin:0 0 8px;display:grid;gap:6px}
-.cand-it.p-Alta{border-left-color:var(--green-soft)}.cand-it.p-Media{border-left-color:var(--terra)}
+
+/* schede: controllo segmentato a tutta larghezza */
+.cand-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--cream-2);border-radius:16px;margin:0 0 14px}
+.cand-tabs button{border:0;background:none;color:var(--mut);border-radius:12px;padding:0 6px;font:inherit;font-size:15px;font-weight:600;min-height:42px;cursor:pointer}
+.cand-tabs button[aria-selected=true]{background:var(--card);color:var(--gtx);box-shadow:0 2px 8px -4px rgba(60,50,30,.35)}
+
+/* filtri */
+.cand-fil{display:grid;gap:8px;margin:0 0 6px}
+.cand-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--sand);border-radius:999px;overflow:hidden;background:var(--card)}
+.cand-seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;padding:0 4px;min-height:40px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cand-seg button[aria-pressed=true]{background:var(--green);color:#FBF3E2;font-weight:600}
+.cand-qw{position:relative}
+.cand-qw svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+#cand-q{width:100%;box-sizing:border-box;border:1px solid var(--sand);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:10px 14px 10px 40px;min-height:44px;-webkit-appearance:none;appearance:none}
+.cand-sel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cand-sel select{width:100%;box-sizing:border-box;border:1px solid var(--sand);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;padding:8px 12px;min-height:42px}
+.cand-chk{display:inline-flex;align-items:center;gap:8px;justify-self:start;font-size:14px;font-weight:600;color:var(--ink);border:1px solid var(--sand);border-radius:999px;padding:0 14px 0 10px;min-height:38px;background:var(--card);cursor:pointer}
+.cand-chk input{width:18px;height:18px;margin:0;accent-color:var(--green-soft)}
+.cand-chk:has(input:checked){background:var(--pri2);border-color:var(--green-soft);color:var(--gtx)}
+.cand-n{font-size:13px;color:var(--mut);margin:12px 0 0}
+.cand-grp{margin:16px 0 8px;font:700 12px/1.2 var(--f-b,inherit);letter-spacing:.14em;text-transform:uppercase;color:var(--terra-dark)}
+
+/* elenco degli enti */
+.cand-it{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px 12px 18px;margin:0 0 8px;display:grid;gap:6px;overflow:hidden;box-shadow:0 6px 16px -14px rgba(90,60,25,.4)}
+.cand-it::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--sand)}
+.cand-it.p-Alta::before{background:var(--green-soft)}.cand-it.p-Media::before{background:var(--terra)}
 .cand-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.cand-nm{border:0;background:none;padding:0;text-align:left;font:500 18px/1.2 var(--f-d);color:var(--gtx);cursor:pointer}
-.cand-st{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap;background:var(--pri2);color:var(--gtx)}
-.cand-st.s1{background:var(--terra-bg);color:var(--terra-dark)}.cand-st.s5{background:var(--terra-bg);color:var(--terra-dark)}
+.cand-nm{flex:1;border:0;background:none;padding:0;text-align:left;font:500 17px/1.25 var(--f-d);color:var(--gtx);cursor:pointer}
+.cand-st{flex:none;font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap;background:var(--pri2);color:var(--gtx)}
+.cand-st.s1,.cand-st.s5{background:var(--terra-bg);color:var(--terra-dark)}
 .cand-st.s4,.cand-st.s6{background:var(--cream-2);color:var(--mut)}
-.cand-ok{color:var(--green-soft);font-weight:600}
+.cand-ok{color:var(--green-soft);font-weight:600;white-space:nowrap}
 .cand-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.cand-tg{font-size:13px;border-radius:999px;padding:3px 10px;background:var(--cream-2);color:var(--body)}
-.cand-mo{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--terra);color:var(--terra-dark);background:none;border-radius:999px;padding:4px 11px;min-height:32px;cursor:pointer}
-.cand-lt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 8px;font:inherit;color:var(--ink);cursor:pointer}
-.cand-lt b{font:400 26px/1 var(--f-d);color:var(--terra);min-width:22px}
-.cand-lt span{display:grid;gap:2px}.cand-lt small{color:var(--mut);font-size:13px}
+.cand-tg{font-size:12.5px;border-radius:999px;padding:3px 10px;background:var(--cream-2);color:var(--body)}
+.cand-mo{font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--terra);color:var(--terra-dark);background:none;border-radius:999px;padding:3px 11px;min-height:30px;cursor:pointer}
+
+/* lettere e curriculum */
+.cand-lt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 8px;font:inherit;color:var(--ink);cursor:pointer;box-sizing:border-box}
+.cand-lt b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--terra-bg);font:500 18px/1 var(--f-d);color:var(--terra-dark)}
+.cand-lt span{display:grid;gap:2px;font-weight:600}.cand-lt small{color:var(--mut);font-size:13px;font-weight:400}
+.cand-lt i{font-style:normal;color:var(--mut);font-size:20px}
 .cand-agg{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px;justify-items:start}
-.cand-dlg{display:grid;gap:12px;padding:2px 4px}
-.cand-dlg h3{margin:0}
-.cand-f{display:grid;grid-template-columns:6.5em 1fr;gap:8px;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:9px}
-.cand-f>span:first-child{color:var(--mut)}
-.cand-f a,.cand-prof a{color:var(--gtx);overflow-wrap:anywhere}
-.cand-cp{font:inherit;font-size:12px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:2px 8px;cursor:pointer}
-.cand-prof{background:var(--pri2);border-left:4px solid var(--green-soft);border-radius:14px;padding:10px 12px;font-size:14px}
-.cand-prof ul{margin:6px 0 0;padding-left:18px}.cand-prof li{margin:3px 0}.cand-prof p{margin:6px 0 0}
-.cand-hint,.cand-warn{background:var(--terra-bg);border-left:4px solid var(--terra);border-radius:14px;padding:10px 12px;font-size:14px}
-.cand-lab{display:grid;gap:4px;font-size:14px;color:var(--mut)}
-.cand-lab input,.cand-lab select,.cand-lab textarea{width:100%;box-sizing:border-box;border:1px solid var(--sand);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:10px 12px}
-#cand-body{min-height:300px;line-height:1.5;font-size:15px}
-.cand-vv{max-width:100%}
-.cand-cvb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--cream-2);border-radius:14px;padding:10px 12px;font-size:14px}
-.cand-btns{flex-wrap:wrap;gap:8px}
 .cand-vuoto{display:grid;gap:10px;justify-items:start}
+
+/* finestre: scheda dell'ente e lettera */
+.cand-dlg{display:grid;gap:12px;padding:2px 4px}
+.cand-dlg h3{margin:0;font:400 22px/1.2 var(--f-d);color:var(--gtx)}
+.cand-f{display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:8px;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.cand-f>span:first-child{color:var(--mut);font-size:14px}
+.cand-f a,.cand-prof a{color:var(--gtx)}
+.cand-cp{font:inherit;font-size:12px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:2px 8px;cursor:pointer}
+.cand-prof{background:var(--pri2);border-radius:14px;padding:11px 13px;font-size:14px}
+.cand-prof ul{margin:6px 0 0;padding-left:18px}.cand-prof li{margin:4px 0}.cand-prof p{margin:6px 0 0}
+.cand-hint,.cand-warn{background:var(--terra-bg);border-radius:14px;padding:10px 13px;font-size:14px}
+.cand-lab{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.cand-lab input,.cand-lab select,.cand-lab textarea{width:100%;max-width:100%;box-sizing:border-box;border:1px solid var(--sand);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:400;padding:10px 12px}
+#cand-body{min-height:300px;line-height:1.5;font-size:15px;resize:vertical}
+.cand-vv{border-radius:14px}
+.cand-vv button{white-space:normal;line-height:1.2;padding:6px 6px;font-size:13.5px}
+.cand-cvb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--cream-2);border-radius:14px;padding:10px 12px;font-size:14px}
+.cand-btns{display:flex;flex-wrap:wrap;gap:8px}
 
 </style></head><body>
 <div id="root"></div><div id="modal"></div><div id="print"></div><div id="toast" role="status" aria-live="polite"></div>
@@ -8817,19 +8841,19 @@ function vCCand(){
    '<div class="cand-tabs" role="tablist">'+T.map(t=>'<button role="tab" data-act="candTab" data-t="'+t[0]+'" aria-selected="'+(CAND.tab===t[0])+'">'+t[1]+'</button>').join('')+'</div>'+
    (CAND.tab==='enti'?candEnti():CAND.tab==='lettere'?candLettere():candCv())+'</div>'}
 function candKpi(){const D=CAND.dati.D,n=f=>D.filter(f).length;
-  return '<div class="cand-kpi"><div><b>'+D.length+'</b><span>enti</span></div><div><b>'+n(r=>r.em.length)+'</b><span>con mail</span></div><div class="a"><b>'+n(r=>[1,2,3,4].includes(candSt(r)))+'</b><span>contattati</span></div><div><b>'+n(r=>[2,3].includes(candSt(r)))+'</b><span>risposte</span></div></div>'}
+  return '<div class="cand-kpi"><div><b>'+D.length+'</b><span>enti</span></div><div><b>'+n(r=>r.em.length)+'</b><span>con mail</span></div><div class="a"><b>'+n(r=>[1,2,3,4].includes(candSt(r)))+'</b><span>scritti</span></div><div><b>'+n(r=>[2,3].includes(candSt(r)))+'</b><span>risposte</span></div></div>'}
 function candEnti(){const f=CAND.f;
   return '<div class="cand-fil"><div class="cand-seg" role="group" aria-label="Provincia">'+[['','Tutte'],['RG','Ragusa'],['SR','Siracusa'],['CT','Catania']].map(p=>'<button data-act="candProv" data-p="'+p[0]+'" aria-pressed="'+(f.p===p[0])+'">'+p[1]+'</button>').join('')+'</div>'+
-   '<input id="cand-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Cerca ente, comune, tipologia…" value="'+esc(f.q)+'">'+
+   '<div class="cand-qw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="cand-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Cerca ente, comune, tipologia…" value="'+esc(f.q)+'"></div>'+
    '<div class="cand-sel"><select id="cand-pr" aria-label="Priorità"><option value="">Ogni priorità</option>'+['Alta','Media','Bassa'].map(x=>'<option'+(f.pr===x?' selected':'')+'>'+x+'</option>').join('')+'</select>'+
    '<select id="cand-st" aria-label="Stato"><option value="">Ogni stato</option>'+CAND_STATI.map((x,i)=>'<option value="'+i+'"'+(f.st===String(i)?' selected':'')+'>'+x+'</option>').join('')+'</select></div>'+
-   '<label class="cand-chk"><input type="checkbox" id="cand-mail"'+(f.mail?' checked':'')+'> Solo con mail</label></div><div id="cand-list">'+candListaHTML()+'</div>'}
+   '<label class="cand-chk"><input type="checkbox" id="cand-mail"'+(f.mail?' checked':'')+'><span>Solo enti con mail</span></label></div><div id="cand-list">'+candListaHTML()+'</div>'}
 function candListaHTML(){const f=CAND.f,P=CAND.dati.P||{};
   const L=CAND.dati.D.filter(r=>(!f.p||r.p===f.p)&&(!f.pr||r.pr===f.pr)&&(f.st===''||candSt(r)===+f.st)&&(!f.mail||r.em.length)&&(!f.q||[r.n,r.c,r.t,r.no,r.a].join(' ').toLowerCase().includes(f.q.toLowerCase())));
   L.sort((a,b)=>CAND_PO[a.pr]-CAND_PO[b.pr]||(!!(P[b.id]&&P[b.id].aggancio))-(!!(P[a.id]&&P[a.id].aggancio))||(b.em.length>0)-(a.em.length>0)||a.c.localeCompare(b.c)||a.n.localeCompare(b.n));
   if(!L.length)return '<p class="small mut cand-nulla">Nessun ente con questi filtri.</p>';
   const G={};L.forEach(r=>(G[r.pr]=G[r.pr]||[]).push(r));
-  return '<p class="small mut">'+L.length+' di '+CAND.dati.D.length+'</p>'+Object.keys(G).map(k=>'<h3 class="cand-grp">Priorità '+k.toLowerCase()+' · '+G[k].length+'</h3>'+G[k].map(candCard).join('')).join('')}
+  return '<p class="cand-n">'+L.length+' di '+CAND.dati.D.length+' enti</p>'+Object.keys(G).map(k=>'<h3 class="cand-grp">Priorità '+k.toLowerCase()+' · '+G[k].length+'</h3>'+G[k].map(candCard).join('')).join('')}
 function candCard(r){const s=candSt(r),p=candProf(r);
   return '<div class="cand-it p-'+esc(r.pr)+'"><div class="cand-top"><button class="cand-nm" data-act="candEnte" data-id="'+r.id+'">'+esc(r.n)+'</button><span class="cand-st s'+s+'">'+CAND_STATI[s]+'</span></div>'+
    '<div class="small mut">'+esc(r.c)+' · '+CAND_PROV[r.p]+(p&&p.aggancio?' · <span class="cand-ok">✓ lettera personalizzata</span>':'')+'</div>'+
@@ -8837,10 +8861,10 @@ function candCard(r){const s=candSt(r),p=candProf(r);
    '<span class="small mut">'+(r.em.length?'✉ '+r.em.length:'')+(r.ph?(r.em.length?' · ':'')+'☎':'')+'</span></div></div>'}
 function candLettere(){
   return '<p class="small mut">Sette lettere, ognuna in due versioni e con il suo curriculum. Dalla scheda di un ente si aprono già compilate; qui ci sono le versioni generiche.</p>'+
-   CAND.dati.LET.map(l=>'<button class="cand-lt" data-act="candLettera" data-n="'+l.n+'" data-id=""><b>'+l.n+'</b><span>'+esc(l.t)+'<small>CV: '+esc(l.cvl)+'</small></span></button>').join('')}
+   CAND.dati.LET.map(l=>'<button class="cand-lt" data-act="candLettera" data-n="'+l.n+'" data-id=""><b>'+l.n+'</b><span>'+esc(l.t)+'<small>Curriculum: '+esc(l.cvl)+'</small></span><i aria-hidden="true">›</i></button>').join('')}
 function candCv(){
   return '<p class="small mut">Tocca un curriculum per condividerlo: puoi salvarlo in File o allegarlo direttamente a una mail.</p>'+
-   CAND.dati.LET.map(l=>'<button class="cand-lt" data-candcv="'+l.n+'"><b>'+l.n+'</b><span>'+esc(l.cvl)+'<small>'+esc(l.cvf)+'</small></span></button>').join('')+
+   CAND.dati.LET.map(l=>'<button class="cand-lt" data-candcv="'+l.n+'"><b>'+l.n+'</b><span>'+esc(l.cvl)+'<small>PDF · tocca per condividere o salvare</small></span><i aria-hidden="true">↗</i></button>').join('')+
    '<div class="cand-agg"><p class="small mut">Hai un file aggiornato (nuovi enti, lettere o CV)? Sostituisce i contenuti e tiene i tuoi stati e le note.</p><button class="btn" data-act="candImporta">Carica un file aggiornato</button></div>'}
 
 /* ---- scheda dell'ente ---- */
